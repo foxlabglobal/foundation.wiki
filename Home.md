@@ -4,22 +4,6 @@
 - scriptingBackend : IL2CPP
 - apiCompatibilityLevel : .NetFramework
 
-# How To Install
-
-Add the lines below to `Packages/manifest.json`
-
-- for dev version
-
-```csharp
-"com.pancake.heart": "https://github.com/pancake-llc/heart.git",
-```
-
-- for version `1.2.7`
-
-```csharp
-"com.pancake.heart": "https://github.com/pancake-llc/heart.git#1.2.7",
-```
-
 # Table of Contents
 
 - [Advertisement](#advertisement)
