@@ -1,5 +1,7 @@
 Simple api collect feedback of user and push to trello
 
+Goto edit feedback setting with menu `ProjectSetting -> Pancake -> Feedback`
+
 ![Screenshot_4](https://user-images.githubusercontent.com/44673303/202736092-c9f6b1f5-965a-468b-b16d-2da435b864ce.jpg)
 
 1. Get token by click to button `Get Trello API Token` and accept permissions for application and copy token
