@@ -2,7 +2,7 @@ Easy IAP in Unity
 
 <p style="text-align: center;"><img src="https://cdn.jsdelivr.net/npm/yenmoc-assets@1.0.43/img/iap-setting.png" width="600"  alt=""/></p>
 
-### _SETTING_
+## Settings
 
 1. Auto Init : Always true, when game starting IAPManager auto initialize
 
@@ -22,42 +22,66 @@ Easy IAP in Unity
           magazine subscriptions.
 
 3. Button Generate Script:
-    - Generate script contains all method purchase for all skus definition in IapSettings.asset
-    - Then you can call method inside ProductImpl class to make specific item purchase
+
+Generate script contains all method purchase for all skus definition in IAPSettings.asset. Then you can call method inside ProductImpl class to make specific item purchase
+
+## Purchase
+
+To make item purchase you can call through class named `Product`
 
 ```c#
 Product.PurchaseRemoveads(); // ex call purchase remove ads item
 ```
 
-4. You need to attach your custom event callback (purchase success and purchase faild) manual by following way, IAPManager is initialized automatically so don't worry about null
-   error
+## Handle Purchase Event
+
+There are two ways to control purchase processing success or failure
+
+- The first way
+
+You need create your custom class handle event purchase like the code below. Then attach it to an object in your initialization scene. IAPManager is initialized automatically so don't worry about null error
 
 ```c#
+using Pancake.IAP;
+using UnityEngine;
 
-        public static void Init()
-        {
-            IAPManager.OnPurchaseSucceedEvent += YourHandlePurchaseSucceedEvent;
-            IAPManager.OnPurchaseFailedEvent += YourHandlePurchaseFailedEvent;
-        }
+public class IAPListener : MonoBehaviour
+{
+    private void Awake() { Init(); }
 
-        private static void YourHandlePurchaseFailedEvent(string productId)
-        {
-            switch (productId)
-            {
-                case "com.larnten.removeads":
-                    break;
-                // TO_DO
-            }
-        }
+    private static void Init()
+    {
+        IAPManager.OnPurchaseSucceedEvent += OnMyPurchaseSucceed;
+        IAPManager.OnPurchaseFailedEvent += OnMyPurchaseFailed;
+    }
 
-        private static void YourHandlePurchaseSucceedEvent(string productId)
+    private static void OnMyPurchaseFailed(string productId)
+    {
+        switch (productId)
         {
+            case "com.larnten.removeads":
+                Debug.Log("Remove Ad Failed!");
+                break;
             // TO_DO
         }
+    }
 
+    private static void OnMyPurchaseSucceed(string productId)
+    {
+        switch (productId)
+        {
+            case "com.larnten.removeads":
+                Debug.Log("Remove Ad Completed!");
+                break;
+            // TO_DO
+        }
+    }
+}
 ```
 
-- or you can use chain method to handle callback purchase success
+- Second way
+
+You can use chain method to handle callback purchase success
 
 ```c#
         private static void OnButtonRemoveAdsClicked()
