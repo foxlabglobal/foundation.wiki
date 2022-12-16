@@ -6,7 +6,7 @@
 
 # Table of Contents
 
-- [Advertisement](#advertisement)
+- [Advertisement](https://github.com/pancake-llc/heart/wiki/ANTI-SINGLETON)
 - [Anti Singleton](#anti-singleton)
 - [Atom](#atom)
 - [Common](#common)
