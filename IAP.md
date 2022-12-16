@@ -107,5 +107,5 @@ On Android restore purchase will be called automatically when you reinstall the 
 
 When the restore is successful, it will automatically call the successful purchase callback of each item for further processing for the user
 
-If you implement the callback by `first way` above you still need to create an extra listener same the `second way` to handle the restore purchase.
+If you implement the callback by `first way` above you still need to create an extra listener same the `second way` to handle the restore purchase and attach this in launcher scene
 
