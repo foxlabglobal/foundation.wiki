@@ -39,7 +39,7 @@ There are two ways to control purchase processing success or failure
 
 - The first way
 
-You need create your custom class handle event purchase like the code below. Then attach it to an object in your initialization scene. IAPManager is initialized automatically so don't worry about null error
+You need create your custom class handle event purchase like the code below. Then attach it to an object in your scene has popup shop. IAPManager is initialized automatically so don't worry about null error
 
 ```c#
 using Pancake.IAP;
@@ -94,3 +94,18 @@ You can use chain method to handle callback purchase success
                 });
         }
 ```
+
+## Restore Purchase
+
+Restore purchase only applies to Non-Consumable items
+
+Restore Purchase is a mandatory feature on iOS to be able to be released to the store.
+
+On Android when you successfully purchased RemoveAds. Then you uninstall your game and reinstall it. If you click buy remove ads again, google play system will report that you already own this item and can't buy it again, now the user has removed ads but the game still displays ads (incorrect). We will need to handle restore purchase of the user's purchased items so that the user avoids this situation.
+
+On Android restore purchase will be called automatically when you reinstall the game. On ios you will need to create a restore purchase button for the user to click
+
+When the restore is successful, it will automatically call the successful purchase callback of each item for further processing for the user
+
+If you implement the callback by `first way` above you still need to create an extra listener same the `second way` to handle the restore purchase.
+
