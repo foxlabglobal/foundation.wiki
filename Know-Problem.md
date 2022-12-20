@@ -15,3 +15,5 @@ UnityWebRequestAsyncOperation UnityEngine.Networking.UnityWebRequest.SendWebRequ
 Open `Project Setting` > `Player` > `Oher Setting` > `Allow downloads over HTTP`
 
 Change value from `Not allowed` to `Allowed in development builds`
+
+![image](https://user-images.githubusercontent.com/44673303/208608525-d500e01b-34c1-474b-83c0-c527b4734777.png)
