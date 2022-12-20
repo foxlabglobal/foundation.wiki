@@ -1,3 +1,5 @@
+**Notes: Data use [OdinSerializer](https://github.com/TeamSirenix/odin-serializer)**
+
 It allows you to store data in binary form in blocks called profiles. Usage is quite simple and similar to PlayerPrefs
 
 Each profile is a Dictionary with the key as a string and the value as a byte array.
