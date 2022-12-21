@@ -64,7 +64,6 @@ C.Network.CheckConnection(_ =>
      // TO_DO
      throw new ArgumentOutOfRangeException(nameof(_), _, null);
   }
-}
-);
+});
 
 ```
