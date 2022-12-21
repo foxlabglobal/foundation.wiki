@@ -38,6 +38,8 @@ private void OnCompleted(ENetworkStatus status)
   }
 }
 
+Or
+
 C.Network.CheckConnection(_ =>
 { 
   switch (_)
