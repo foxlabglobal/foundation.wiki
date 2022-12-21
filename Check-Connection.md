@@ -37,9 +37,11 @@ private void OnCompleted(ENetworkStatus status)
      throw new ArgumentOutOfRangeException(nameof(status), status, null);
   }
 }
+```
 
 Or
 
+```csharp
 C.Network.CheckConnection(_ =>
 { 
   switch (_)
