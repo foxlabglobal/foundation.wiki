@@ -42,6 +42,8 @@ private void OnCompleted(ENetworkStatus status)
 Or
 
 ```csharp
+using Pancake;
+
 C.Network.CheckConnection(_ =>
 { 
   switch (_)
