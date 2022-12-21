@@ -82,4 +82,30 @@ Right click to header data to refresh load profile
 
 ## Sample
 
+```csharp
+
+public class PlayerData : UnitData
+{
+    public int health;
+    public int damage;
+}
+
+
+public class UnitData
+{
+    public int id;
+    public string name;
+}
+
+```
+
+```csharp
+
+var player = new PlayerData()
+{
+    id = 1, name = "Anya", health = 100, damage = 25
+};
+
+Data.Save("all-player", player);
+```
 
