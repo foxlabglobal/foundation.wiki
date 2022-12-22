@@ -136,6 +136,13 @@ var sequence = TweenManager.Sequence();
 
 ### Synchronize
 
+- With Unsync
+<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209154278-cfcbd03d-8f52-4626-b2c6-4a9dc01c1c7e.gif" width="400"  alt=""/></p>
+
+- With Sync
+<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209154321-bcc328d5-f695-416a-82b3-7723d1177565.gif" width="400"  alt=""/></p>
+
+
 Synchronize the tweens to create uniform movement between them
 
 The syntax is very simple, you just need to call `.SyncWithPrimary()`
