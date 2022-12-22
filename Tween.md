@@ -133,3 +133,69 @@ var sequence = TweenManager.Sequence();
 ```csharp
  GetComponent<Image>().TweenColor(Color.red, 1f).SetEase(interpolator).SetLoops(-1, ResetMode.InitialValues).OnLoop(() => Debug.Log("LOOP")).Play();
 ```
+
+### Synchronize
+
+Synchronize the tweens to create uniform movement between them
+
+The syntax is very simple, you just need to call `.SyncWithPrimary()`
+
+```csharp
+ITween tween = transform.GetComponent<SpriteRenderer>().TweenColorAlpha(0, 5).SetLoops(-1, ResetMode.InitialValues);
+tween.SyncWithPrimary();
+tween.Play();
+}
+```
+
+If you use sequence
+
+```csharp
+ISequence sequence = TweenManager.Sequence();
+sequence.Append(new WaitTween(4));
+sequence.Join(transform.GetComponent<SpriteRenderer>().TweenColorAlpha(.5f, 5));
+sequence.Join(transform.TweenLocalScale(Vector3.one * 0.5f, 5));
+sequence.SetLoops(-1, ResetMode.InitialValues);
+sequence.SyncWithPrimary();
+sequence.Play();
+```
+
+
+```csharp
+ISequence sequence = TweenManager.Sequence();
+sequence.Append(transform.GetComponent<SpriteRenderer>().TweenColorAlpha(.5f, 5));
+sequence.Append(new WaitTween(4));
+sequence.Append(transform.TweenLocalScale(Vector3.one * 0.5f, 5));
+sequence.SetLoops(-1, ResetMode.InitialValues);
+sequence.SetTimeScale(timeMode: TimeMode.Normal);
+sequence.SyncWithPrimary();
+sequence.Play();
+```
+
+When you Play multiple tween with the other syntax they will synchronize in speed
+
+Method SyncWithPrimary there are two parameters, the tween to play and the key, if you do not specify the key, they will rely on the duration to determine the tween marked as SyncWithPrimary to be synchronized together.
+
+
+If you want to manually sync or unsync you can check out the following methods
+
+```csharp
+float elapsed;
+.Goto(elapsed);
+```
+
+```csharp
+.Unsync();
+```
+
+```csharp
+.UnsyncAll();
+```
+
+```csharp
+.SyncAgain();
+```
+
+
+
+
+
