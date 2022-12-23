@@ -109,3 +109,17 @@ When the restore is successful, it will automatically call the successful purcha
 
 If you implement the callback by `first way` above you still need to create an extra listener same the `second way` to handle the restore purchase and attach this in launcher scene
 
+
+## Receipt validation
+
+Unity IAP provides a tool that can help you obfuscate your encryption keys within your Application. This confuses or jumbles the keys so that it is much harder for a user to acces them. In the Unity menu bar, go to `Services` > `In-App Purchasing` > `IAP Receipt Validation Obfuscator`.
+
+<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209360408-1c3dd81b-3181-47e2-a7c0-680025c9da64.jpg" width="600"  alt=""/></p>
+<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209360419-102edefa-95d5-4005-8aa4-a0a3561486c9.jpg" width="600"  alt=""/></p>
+
+This window encodes Apple's root certificate, [StoreKit Test certificate](https://developer.apple.com/documentation/Xcode/setting-up-storekit-testing-in-xcode) (which are bundled with Unity IAP) and your Google Play public key (copied by you from the application's [Google Play Developer Console's Services & APIs](https://developer.android.com/google/play/licensing/setting-up.html) page) into different C# classes: AppleTangle, AppleStoreKitTestTangle, and GooglePlayTangle. These are added to your project for use in the next section.
+
+
+
+
+
