@@ -112,6 +112,10 @@ If you implement the callback by `first way` above you still need to create an e
 
 ## Receipt validation
 
+Receipt validation is performed using known encryption keys. For your application, this is an encrypted Google Play public key, and/or Apple's certificates.
+
+If a user can replace these, they can defeat your receipt validation checks, so it is important to make it difficult for a user to easily find and modify these keys.
+
 Unity IAP provides a tool that can help you obfuscate your encryption keys within your Application. This confuses or jumbles the keys so that it is much harder for a user to acces them. In the Unity menu bar, go to `Services` > `In-App Purchasing` > `IAP Receipt Validation Obfuscator`.
 
 <p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209360408-1c3dd81b-3181-47e2-a7c0-680025c9da64.jpg" width="600"  alt=""/></p>
@@ -120,6 +124,7 @@ Unity IAP provides a tool that can help you obfuscate your encryption keys withi
 This window encodes Apple's root certificate, [StoreKit Test certificate](https://developer.apple.com/documentation/Xcode/setting-up-storekit-testing-in-xcode) (which are bundled with Unity IAP) and your Google Play public key (copied by you from the application's [Google Play Developer Console's Services & APIs](https://developer.android.com/google/play/licensing/setting-up.html) page) into different C# classes: AppleTangle, AppleStoreKitTestTangle, and GooglePlayTangle. These are added to your project for use in the next section.
 
 
+After clicking the `Obfuscate Google Play License Key` button it will give us 3 files : `GoogleplayTangle`, `AppleTangle` and `AppleStoreKitTestTangle` 
 
-
+![Screenshot_4](https://user-images.githubusercontent.com/44673303/209361044-f7c58aae-e045-498e-884d-27e1a81120c9.jpg)
 
