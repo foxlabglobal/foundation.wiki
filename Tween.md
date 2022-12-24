@@ -46,11 +46,9 @@ static Tween.To(getter, setter, to, float duration, validation);
 
 Practical example:
 
+> `using Pancake.Tween;`
+
 ```csharp
-using Pancake.Tween;
-
-...
-
 [SerializeField] private Transform target;
 
 private void Start()
