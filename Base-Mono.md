@@ -37,16 +37,16 @@ public class Demo : BaseMono
 
 ## MonoAllocation
 
-| Old | New | With Allocation |
-| ------ | ------ | ------ |
-| ```GetComponent<T>()``` | ```Get<T>()``` | ```GetCached<T>()``` |
-| ```GetComponents<T>()``` | ```Gets<T>()``` | ```GetsCached<T>()``` |
-| ```GetComponentInChildren<T>()``` | ```ChildrenGet<T>()``` | ```ChildrenGetCached<T>()``` |
-| ```GetComponentsInChildren<T>()``` | ```ChildrenGets<T>()``` | ```ChildrenGetsCached<T>()``` |
-| ```GetComponentInParent<T>()``` | ```ParentGet<T>()``` | ```ParentGetCached<T>()``` |
-| ```GetComponentsInParent<T>()``` | ```ParentGets<T>()``` | ```ParentGetsCached<T>()``` |
-| ```FindObjectOfType<T>()``` | ```Find<T>()``` | ```FindCached<T>()``` |
-| ```FindObjectsOfType<T>()``` | ```Finds<T>()``` | ```FindsCached<T>()``` |
+| Old | New |
+| ------ | ------ |
+| ```GetComponent<T>()``` | ```Get<T>()``` |
+| ```GetComponents<T>()``` | ```Gets<T>()``` |
+| ```GetComponentInChildren<T>()``` | ```ChildrenGet<T>()``` |
+| ```GetComponentsInChildren<T>()``` | ```ChildrenGets<T>()``` |
+| ```GetComponentInParent<T>()``` | ```ParentGet<T>()``` |
+| ```GetComponentsInParent<T>()``` | ```ParentGets<T>()``` |
+| ```FindObjectOfType<T>()``` | ```Find<T>()``` |
+| ```FindObjectsOfType<T>()``` | ```Finds<T>()``` |
 
 #### Old implementation:
 
@@ -90,19 +90,6 @@ public class Player : BaseMono //or MonoAllocation
 | `TryGetParent()` | Tries to get parent transform |
 | `TryGetChild()` | Tries to get first child transform |
 | `GetNearby<T>()` | Tries to get component in parent and in children |
-
-
-## `GetInfo<T>`
-
-You can get component index or type by `static class GetInfo<T>`
-
-> `using Pancake;`
-
-```csharp
-  var id = GetInfo<Player>.Index;
-  var type = GetInfo<Player>.Type;
-```
-
 
 
 
