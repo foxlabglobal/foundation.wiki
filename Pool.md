@@ -80,7 +80,9 @@ If you want to invoke methods `OnSpawn()` and `OnDespawn()` on poolable GameObje
 
 # PoolDespawner
 
-You can add component `PoolDespawner` on any prefab that will be spawned and must be despawned after a certain amount of time. This time is set in the field `time`.
+You can add component `PoolDespawner` on any prefab that will be spawned and must be auto despawned after a certain amount of time. This time is set in the field `time`.
+
+![image](https://user-images.githubusercontent.com/44673303/209471013-98816a53-13e5-46ee-bfaa-6f1526c244d1.png)
 
 
 # Poolable
