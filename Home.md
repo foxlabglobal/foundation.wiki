@@ -23,6 +23,7 @@
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
 - [Observer Collection](https://github.com/pancake-llc/heart/wiki/observable-collection)
 - [Playfab](https://github.com/pancake-llc/heart/wiki/playfab)
+- [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Simple Json](https://github.com/pancake-llc/heart/wiki/simple-json)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Temp Collection](https://github.com/pancake-llc/heart/wiki/temp-collection)
