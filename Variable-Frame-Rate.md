@@ -39,3 +39,5 @@ You can also change the settings in real time during the game with the code belo
 ```csharp
 VariableFrameRatePhysicsSystem.Type = VariableFrameRatePhysicsSystem.FixedDeltaTimeType.Fixed;
 ```
+
+thanks @tsukimi_neko
