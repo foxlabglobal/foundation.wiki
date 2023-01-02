@@ -1,5 +1,9 @@
 Enable Advertising module via menu `Tools` > `Pancake` > `Wizard`
 
+![Screenshot_3](https://user-images.githubusercontent.com/44673303/210248071-46739f6c-a180-4950-af07-6cf80998a6d9.jpg)
+
+# Setup
+
 
 ![1](https://user-images.githubusercontent.com/44673303/161428593-fce3bccd-e05c-435f-b482-7f3a3a68b2ef.png)
 
