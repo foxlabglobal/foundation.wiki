@@ -1,8 +1,13 @@
 Easy IAP in Unity
 
-<p style="text-align: center;"><img src="https://cdn.jsdelivr.net/npm/yenmoc-assets@1.0.43/img/iap-setting.png" width="600"  alt=""/></p>
+Enable IAP module via menu `Tools` > `Pancake` > `Wizard`
+
+![Screenshot_3](https://user-images.githubusercontent.com/44673303/210248071-46739f6c-a180-4950-af07-6cf80998a6d9.jpg)
+
 
 ## Settings
+
+<p style="text-align: center;"><img src="https://cdn.jsdelivr.net/npm/yenmoc-assets@1.0.43/img/iap-setting.png" width="600"  alt=""/></p>
 
 1. Auto Init : Always true, when game starting IAPManager auto initialize
 
