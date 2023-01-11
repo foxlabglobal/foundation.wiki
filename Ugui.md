@@ -29,3 +29,21 @@ When using with resources prefab your popup needs to be placed in the `Resources
 > Note: that the prefab name of the popup will have to match the name of the class
 
 
+### Syntax
+
+The syntax to use is quite simple
+
+> using Pancake.UI;
+
+```csharp
+Popup.Show<PopupSetting>();
+```
+
+```csharp
+Popup.Show<PopupSetting>(Callback);
+    
+private void Callback(PopupSetting popup)
+{
+  // TO_DO
+}
+```
