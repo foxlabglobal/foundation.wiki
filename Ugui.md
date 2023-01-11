@@ -47,3 +47,10 @@ private void Callback(PopupSetting popup)
   // TO_DO
 }
 ```
+
+#### Where are popups spawn?
+
+You need to add the `PopupRootHolder` script to the canvas which will contain the entire popup
+
+![image](https://user-images.githubusercontent.com/44673303/211760840-1d8ac7d4-3cad-43bd-befc-3277769cf7c3.png)
+
