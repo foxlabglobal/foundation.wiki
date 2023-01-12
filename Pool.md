@@ -54,7 +54,8 @@ In addition to these two methods, it also has a number of other support methods 
 | `InstallPoolPreset()` | Pre-caches game objects by `PoolPreset` |
 | `DestroyPool(gameObject)` | Destroys pool by `GameObject` or `Pool`|
 | `DestroyAllPools()` | Destroys all pools |
-| `GetPoolByPrefab()` | Returns `Pool` by prefab |
+| `GetOrCreatePool()` | Returns `Pool` by prefab if not found any pool create a new pool |
+| `GetPool()` | Returns `Pool` by prefab |
 | `Reset()` | Resets the `MagicPool`. Called in `PoolEntry` in `OnDestroy` |
 
 
