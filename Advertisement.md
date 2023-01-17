@@ -136,6 +136,46 @@ or: Advertising.SetCurrentNetwork(EAdNetwork.AppLovin);
 2. "applovin"
 3. "ironsource"
 
+
+```csharp
+    public void UseAdmob()
+    {
+        Advertising.SetCurrentNetwork(EAdNetwork.Admob);
+    }
+
+    public void UseApplovin()
+    {
+        Advertising.SetCurrentNetwork(EAdNetwork.Applovin);
+    }
+```
+
+
+## Chain method for `interestitial` and `reward`
+
+```csharp
+Advertising.ShowRewardedAd()
+  .OnCompleted(() => Debug.Log("[REWARED] COMPLETE"))
+  .OnSkipped(() => Debug.Log("[REWARED] SKIP"))
+  .OnClosed(() => Debug.Log("[REWARED] CLOSE"))
+  .OnDisplayed(() => Debug.Log("[REWARDED] DISPLAY"));
+```
+
+```csharp
+Advertising.ShowInterstitialAd()
+  .OnCompleted(() => Debug.Log("[INTER] COMPLETE"))
+  .OnDisplayed(() => Debug.Log("[INTER] DISPLAYED"));
+```
+
+There is a problem with applovin according to their docs
+- Interstitial
+> Fired when an interstitial ad is displayed (may not be received by Unity until the interstitial ad closes).
+> Admob still work correctly
+
+
+- Rewarded
+> For Applovin :  Fired when a rewarded ad is displayed (may not be received by Unity until the rewarded ad closes).
+> Admob still work correctly
+
 #### Notes
 
 1. [Setting scripting symbols for Editor script compilation](https://docs.unity3d.com/Manual/CustomScriptingSymbols.html)
@@ -146,29 +186,4 @@ If you need to define scripting symbols via scripts in the Editor so that your E
 Important: this method does not take immediate effect. Calling this method from script does not immediately apply and recompile your scripts. For your directives to take effect based on a change in scripting symbols, you must allow control to be returned to the Editor, where it then asynchronously reloads the scripts and recompiles them based on your new symbols and the directives which act on them.
 
 So, for example, if you use this method in an Editor script, then immediately call BuildPipeline.BuildPlayer on the following line in the same script, at that point Unity is still running your Editor scripts with the old set of scripting symbols, because they have not yet been recompiled with the new symbols. This means if you have Editor scripts which run as part of your BuildPlayer execution, they run with the old scripting symbols and your player might not build as you expected.
-```
-
-2. IronSource SDK
-    - In case you have successfully imported ironSOurce but Unity Editor still says plugin not found `IronSource plugin not found. Please import it to show ads from IronSource`
-      ![image](https://user-images.githubusercontent.com/44673303/161428343-19750d61-b75e-4f37-a532-2a01a3e379e7.png)
-
-      Open ProjectSetting and navigate to Scripting Definition Symbol then remove the line PANCAKE_IRONSOURCE_ENABLE -> wait editor complie and add symbol again
-      ![Screenshot_1](https://user-images.githubusercontent.com/44673303/161428348-2e330f02-ca78-4b6d-8f4c-25d539c771b4.png)
-
-3. AppLovin SDK (fixed in version 8.4.1.1)
-    - Mediation adapter Chartboost 8.4.1 is crashing and not building on Unity after they updated to Java 11
-      ![image (1)](https://user-images.githubusercontent.com/44673303/161477158-1deae20f-ce7c-436a-8e8c-d4c5fe196ed7.png)
-    - so you need use old version of Chartboot (8.2.1.0)
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<dependencies>
-    <androidPackages>
-        <androidPackage spec="com.applovin.mediation:chartboost-adapter:8.2.1.0"/>
-        <androidPackage spec="com.google.android.gms:play-services-base:16.1.0"/>
-    </androidPackages>
-    <iosPods>
-        <iosPod name="AppLovinMediationChartboostAdapter" version="8.4.2.0"/>
-    </iosPods>
-</dependencies>
 ```
