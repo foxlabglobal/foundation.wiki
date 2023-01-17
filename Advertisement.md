@@ -187,6 +187,8 @@ There is a problem with applovin according to their docs
 > For Applovin :  Fired when a rewarded ad is displayed (may not be received by Unity until the rewarded ad closes).
 > Admob still work correctly
 
+This results in Interstitial and Rewarded OnDisplayed callbacks being called at ad closed instead of when the ad is displayed as desired.
+
 #### Notes
 
 1. [Setting scripting symbols for Editor script compilation](https://docs.unity3d.com/Manual/CustomScriptingSymbols.html)
