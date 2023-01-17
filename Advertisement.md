@@ -104,21 +104,32 @@ Advertising.ShowConsentFrom()
 
 ```
 
-- you can attach your custom event callback by
+- you can attach your custom event callback via `Adverstising`
 
 ```c#
-Action<EInterstitialAdNetwork> InterstitialAdCompletedEvent; // call when user completed watch interstitialAd
+//Banner
+event Action BannerlAdDisplayedEvent;
+event Action BannerlAdClosedEvent
 
+//Intestitial
+event Action InterstitialAdCompletedEvent;
+event Action InterstitialAdDisplayedEvent;
 
-Action<ERewardedAdNetwork> RewardedAdCompletedEvent; // call when user completed receive reward form rewardedAd
-Action<ERewardedAdNetwork> RewardedAdSkippedEvent; // call when user skip watching rewardedAd
+//Rewarded
+event Action RewardedAdCompletedEvent;
+event Action RewardedAdSkippedEvent;  
+event Action RewardedAdDisplayedEvent;
+event Action RewardedAdClosedEvent;   
 
+//Rewarded Interstitial
+event Action RewardedInterstitialAdCompletedEvent;
+event Action RewardedInterstitialAdSkippedEvent;  
+event Action RewardedInterstitialAdDisplayedEvent;
+event Action RewardedInterstitialAdClosedEvent;   
 
-Action<ERewardedInterstitialAdNetwork> RewardedInterstitialAdCompletedEvent; // call when user completed receive reward form rewardedInterstitialAd
-Action<ERewardedInterstitialAdNetwork> RewardedInterstitialAdSkippedEvent; // call when user skip watching rewardedInterstitialAd
-
-
-Action<EAppOpenAdNetwork> AppOpenAdCompletedEvent; // call when user completed watch appOpenAd
+//Open Ad
+event Action AppOpenAdCompletedEvent;   
+event Action AppOpenAdDisplayedEvent;   
 ```
 
 ### Update current use network
