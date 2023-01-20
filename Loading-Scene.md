@@ -51,6 +51,11 @@ You can change schema to change format text display while loading. ex: `Loading 
 
 ![image](https://user-images.githubusercontent.com/44673303/213648390-91d3fc9a-71e3-45a1-bb56-5f239bc9cec6.png)
 
+now you can choose prefab loading you want in `template` property
+
+![image](https://user-images.githubusercontent.com/44673303/213649850-b326b7df-077b-4478-b0ee-8f1c27277774.png)
+
+
 2. Reference to class Loading to call api `LoadScene`
 
 ```csharp
