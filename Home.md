@@ -21,7 +21,6 @@
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
 - [Loading Scene](https://github.com/pancake-llc/heart/wiki/loading-scene)
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
-- [Observer Collection](https://github.com/pancake-llc/heart/wiki/observable-collection)
 - [Playfab](https://github.com/pancake-llc/heart/wiki/playfab)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Simple Json](https://github.com/pancake-llc/heart/wiki/simple-json)
