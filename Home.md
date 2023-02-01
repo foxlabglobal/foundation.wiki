@@ -25,7 +25,6 @@
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Simple Json](https://github.com/pancake-llc/heart/wiki/simple-json)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
-- [Temp Collection](https://github.com/pancake-llc/heart/wiki/temp-collection)
 - [Timer](https://github.com/pancake-llc/heart/wiki/timer)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
 - [Ugui](https://github.com/pancake-llc/heart/wiki/ugui)
