@@ -1,20 +1,25 @@
 Easy IAP in Unity
 
-Enable IAP module via menu `Tools` > `Pancake` > `Wizard`
+Enable IAP module via menu `Tools` > `Pancake` > `Wizard` (shortcut Shift + W)
 
-![Screenshot_3](https://user-images.githubusercontent.com/44673303/210248071-46739f6c-a180-4950-af07-6cf80998a6d9.jpg)
+Select menu `InAppPurchase` in left side menu
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/152f2800-06eb-4726-b7c4-280641209914)
+
+After Install In-App-Purchase Package
+
+You must create `IAPSettings` via button Create IAP Setting. Default IAPSettings was create at path `Assets/_Root/Resources`
 
 
 ## Settings
 
-<p style="text-align: center;"><img src="https://cdn.jsdelivr.net/npm/yenmoc-assets@1.0.43/img/iap-setting.png" width="600"  alt=""/></p>
+![image](https://github.com/pancake-llc/heart/assets/44673303/631046f1-3dc9-4240-978c-01673a907936)
 
-1. Auto Init : Always true, when game starting IAPManager auto initialize
+![Screenshot_1](https://github.com/pancake-llc/heart/assets/44673303/f8ca07b5-3d9e-446f-b3ae-b9b225b76254)
 
-2. Skus : List of product id
-    - Id : Default id use when override mark false
-    - Android Id : Product id use for android platfom when override mark true
-    - iOS Id : Product id use for ios platfom when override mark true
+
+1. Skus Data : List of product id
+    - Id : product id for current platform.
     - Product Type:
         - Consumable : (pay everytime)
           A consumable In-App Purchase must be purchased every time the user downloads it. One-time services, such as fish food in a fishing app, are usually implemented as
@@ -26,79 +31,96 @@ Enable IAP module via menu `Tools` > `Pancake` > `Wizard`
           Subscriptions allow the user to purchase updating and dynamic content for a set duration of time. Subscriptions renew automatically unless the user opts out, such as
           magazine subscriptions.
 
-3. Button Generate Script:
+2. Button Validate Obfuscator
 
-Generate script contains all method purchase for all skus definition in IAPSettings.asset. Then you can call method inside ProductImpl class to make specific item purchase
+You need enter google play store public key of you app and click button `ValidateObfuscator` to generate. This is required to validate in-app purchases. If you ignore the transaction will always return the status as failed
 
-## Purchase
+3. Button Generate Product:
 
-To make item purchase you can call through class named `Product`
+Generate all product as asset contains event purchase success and purchase faild. You need to fill in two fields `OnPurchaseSuccess` and `OnPurchaseFaild` to process for purchase
 
-```c#
-Product.PurchaseRemoveads(); // ex call purchase remove ads item
-```
+![image](https://github.com/pancake-llc/heart/assets/44673303/21b51ac5-41df-49a6-a16c-731ca03bd912)
 
-## Handle Purchase Event
+The input data type here will be `IAPpurchaseSuccess` and `IAPpurchaseFaild` these are two abstract classes so you need to create inherited classes to handle separate transactions.
 
-There are two ways to control purchase processing success or failure
+You need to implement Raise method and do separate handling here.The processing here should be in terms of data only. You must add attribute `[CreateAssetMenu]` to create asset because you need pass it on to field `OnPurchaseSuccess` and `OnPurchaseFaild`
 
-- The first way
-
-You need create your custom class handle event purchase like the code below. Then attach it to an object in your scene has popup shop. IAPManager is initialized automatically so don't worry about null error
-
-```c#
-using Pancake.IAP;
-using UnityEngine;
-
-public class IAPListener : MonoBehaviour
+Example:
+```csharp
+[CreateAssetMenu]
+[EditorIcon("scriptable_event_listener")]
+public class IAPRemoveAdPurchaseSuccess : IAPPurchaseSuccess
 {
-    private void Awake() { Init(); }
-
-    private static void Init()
+    public override void Raise()
     {
-        IAPManager.OnPurchaseSucceedEvent += OnMyPurchaseSucceed;
-        IAPManager.OnPurchaseFailedEvent += OnMyPurchaseFailed;
-    }
-
-    private static void OnMyPurchaseFailed(string productId)
-    {
-        switch (productId)
-        {
-            case "com.larnten.removeads":
-                Debug.Log("Remove Ad Failed!");
-                break;
-            // TO_DO
-        }
-    }
-
-    private static void OnMyPurchaseSucceed(string productId)
-    {
-        switch (productId)
-        {
-            case "com.larnten.removeads":
-                Debug.Log("Remove Ad Completed!");
-                break;
-            // TO_DO
-        }
+        // todo something
+        //ex: Data.UserData.IsRemoveAd = true;
+        Debug.Log("Remove Ad Completed!");
     }
 }
 ```
 
-- Second way
-
-You can use chain method to handle callback purchase success
-
-```c#
-        private static void OnButtonRemoveAdsClicked()
-        {
-            Product.PurchaseRemoveads()
-                .OnCompleted(() =>
-                {
-                    Debug.Log("Remove Ad Completed!");
-                    // TO_DO
-                });
-        }
+```csharp
+[CreateAssetMenu]
+[EditorIcon("scriptable_event_listener")]
+public class IAPRemoveAdPurchaseFaild : IAPPurchaseFaild
+{
+    public override void Raise()
+    {
+        // todo something
+        Debug.Log("Remove Ad Faild");
+    }
+}
 ```
+
+
+## Purchase
+
+You need place IAPManager in persistance scene. and setup event listener for it
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/b2204889-c321-4edd-931f-63742173959c)
+
+
+Anywhere, whenever you need to make a purchase, you need 2 elements: `Product` to buy and `Purchase Event`
+
+Ex in menu scene we had button remove ad.
+
+In MenuController you declare something like this:
+
+```csharp
+[SerializeField] private ScriptableEventIAPProduct purchaseEvent;
+[SerializeField] private IAPDataVariable productRemoveAd;
+
+...
+
+public void RemoveAd()
+{
+  productRemoveAd
+    .OnPurchaseCompleted(() => Debug.Log("[RemoveAd] OnPurchaseCompleted  Callback"))
+    .OnPurchaseFailed(() => Debug.Log("[RemoveAd] OnPurchaseFailed Callback"))
+    .Purchase(purchaseEvent);
+}
+
+```
+
+Note: The user interface update operations after a successful purchase should be placed in the `.OnPurchaseCompleted` callback.
+
+
+To check if the user owns the item you can do the following
+
+```csharp
+[SerializeField] private ScriptableEventIAPFuncProduct productOnwershipCheckEvent;
+[SerializeField] private IAPDataVariable productRemoveAd;
+
+...
+
+public bool IsPurchaseRemoveAds()
+{
+   return removeAdVariable.IsPurchased(productOnwershipCheckEvent);
+}
+
+```
+
 
 ## Restore Purchase
 
@@ -108,28 +130,7 @@ Restore Purchase is a mandatory feature on iOS to be able to be released to the 
 
 On Android when you successfully purchased RemoveAds. Then you uninstall your game and reinstall it. If you click buy remove ads again, google play system will report that you already own this item and can't buy it again, now the user has removed ads but the game still displays ads (incorrect). We will need to handle restore purchase of the user's purchased items so that the user avoids this situation.
 
-On Android restore purchase will be called automatically when you reinstall the game. On ios you will need to create a restore purchase button for the user to click
+On Android restore purchase will be called automatically when you reinstall the game via method `ConfirmPendingPurchase` call in `OnInitialized`. On ios you will need to create a restore purchase button for the user to click
 
 When the restore is successful, it will automatically call the successful purchase callback of each item for further processing for the user
-
-If you implement the callback by `first way` above you still need to create an extra listener same the `second way` to handle the restore purchase and attach this in launcher scene
-
-
-## Receipt validation
-
-Receipt validation is performed using known encryption keys. For your application, this is an encrypted Google Play public key, and/or Apple's certificates.
-
-If a user can replace these, they can defeat your receipt validation checks, so it is important to make it difficult for a user to easily find and modify these keys.
-
-Unity IAP provides a tool that can help you obfuscate your encryption keys within your Application. This confuses or jumbles the keys so that it is much harder for a user to acces them. In the Unity menu bar, go to `Services` > `In-App Purchasing` > `IAP Receipt Validation Obfuscator`.
-
-<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209360408-1c3dd81b-3181-47e2-a7c0-680025c9da64.jpg" width="600"  alt=""/></p>
-<p style="text-align: center;"><img src="https://user-images.githubusercontent.com/44673303/209360419-102edefa-95d5-4005-8aa4-a0a3561486c9.jpg" width="600"  alt=""/></p>
-
-This window encodes Apple's root certificate, [StoreKit Test certificate](https://developer.apple.com/documentation/Xcode/setting-up-storekit-testing-in-xcode) (which are bundled with Unity IAP) and your Google Play public key (copied by you from the application's [Google Play Developer Console's Services & APIs](https://developer.android.com/google/play/licensing/setting-up.html) page) into different C# classes: AppleTangle, AppleStoreKitTestTangle, and GooglePlayTangle. These are added to your project for use in the next section.
-
-
-After clicking the `Obfuscate Google Play License Key` button it will give us 3 files : `GoogleplayTangle`, `AppleTangle` and `AppleStoreKitTestTangle` 
-
-![Screenshot_4](https://user-images.githubusercontent.com/44673303/209361044-f7c58aae-e045-498e-884d-27e1a81120c9.jpg)
 
