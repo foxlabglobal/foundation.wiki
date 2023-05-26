@@ -17,7 +17,7 @@
 - [Level Base](https://github.com/pancake-llc/heart/wiki/level-base)
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
 - [Loading Scene](https://github.com/pancake-llc/heart/wiki/loading-scene)
-- [Notification](https://github.com/pancake-llc/heart/wiki/notification)
+- [Notification](https://github.com/pancake-llc/notification/wiki)
 - [Playfab](https://github.com/pancake-llc/heart/wiki/playfab)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
