@@ -21,7 +21,6 @@
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
 - [Playfab](https://github.com/pancake-llc/heart/wiki/playfab)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
-- [Simple Json](https://github.com/pancake-llc/heart/wiki/simple-json)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Timer](https://github.com/pancake-llc/heart/wiki/timer)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
