@@ -8,7 +8,6 @@
 
 - [Advertisement](https://github.com/pancake-llc/heart/wiki/advertisement)
 - [Anti Singleton](https://github.com/pancake-llc/heart/wiki/anti-singleton)
-- [Atom](https://github.com/pancake-llc/heart/wiki/atom)
 - [Base Mono](https://github.com/pancake-llc/heart/wiki/base-mono)
 - [Common](https://github.com/pancake-llc/heart/wiki/common)
 - [Data](https://github.com/pancake-llc/heart/wiki/data)
