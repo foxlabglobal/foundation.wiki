@@ -41,6 +41,14 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 
 Decrale ad unit variable in context you want to display ad and call method show of them
 
+```c#
+public AdUnitVariable rewarded;
+
+...
+
+rewarded.Show();
+```
+
 
 ### Update current use network
 
