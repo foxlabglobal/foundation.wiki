@@ -20,6 +20,10 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
     - the ad neitwork currently used to display ads
 
 ### _ADMOB_
+![image](https://github.com/pancake-llc/heart/assets/44673303/8d0fa93a-0880-4439-8618-d377c6c043bf)
+
+Install admob sdk via button `Install_AdmobSdk` waiting for install package completed.
+When completed you click button `AddAdmobSymbol` to activation affect of admob plugin
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/bebecdc0-d5c2-461d-9fc2-59cbdbdb585a)
 
