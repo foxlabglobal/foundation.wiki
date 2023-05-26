@@ -12,7 +12,6 @@
 - [Common](https://github.com/pancake-llc/heart/wiki/common)
 - [Data](https://github.com/pancake-llc/heart/wiki/data)
 - [In-App-Purchase](https://github.com/pancake-llc/heart/wiki/iap)
-- [Inspector](https://github.com/pancake-llc/heart/wiki/inspector)
 - [Facebook](https://github.com/pancake-llc/heart/wiki/facebook)
 - [Feedback](https://github.com/pancake-llc/heart/wiki/feedback)
 - [Level Editor](https://github.com/pancake-llc/heart/wiki/level-editor)
