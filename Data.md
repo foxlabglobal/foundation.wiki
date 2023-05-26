@@ -1,10 +1,8 @@
-**Notes: Data use [OdinSerializer](https://github.com/TeamSirenix/odin-serializer) to serialize data**
+**Notes: Data use [Newtonsoft.Json](https://docs.unity3d.com/Packages/com.unity.nuget.newtonsoft-json@3.0/manual/index.html) to serialize data**
 
-[Serializable] attribute is unnecessary for OdinSerializer!. You don't need to add it to your data class. It necessary when you use for Unity Serialize
+It allows you to store data in json form in blocks called profiles. Usage is quite simple and similar to PlayerPrefs
 
-It allows you to store data in binary form in blocks called profiles. Usage is quite simple and similar to PlayerPrefs
-
-Each profile is a Dictionary with the key as a string and the value as a byte array.
+Each profile is a Dictionary with the key as a string and the value as a string.
 
 The default profile will be 0 if you want to Load or Save in another profile you will need to call the `ChangeProfile` function.
 
@@ -72,13 +70,6 @@ using Pancake;
 
 Data.DeleteAll();
 ```
-
-You can view all key use in each profile by using menu `Tools > Pancake > Data Viewer` by shortcut `Alt + 4`
-
-<p style="text-align: center;"><img src="https://cdn.jsdelivr.net/npm/yenmoc-assets@1.0.46/img/data_viewer.jpg" width="600"  alt=""/></p>
-
-Right click to header data to refresh load profile
-
 
 ## Sample
 
