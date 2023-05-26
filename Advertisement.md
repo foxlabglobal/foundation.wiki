@@ -40,7 +40,7 @@ When completed you click button `AddAdmobSymbol` to activation affect of admob p
 
 ### _USAGE_
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/0bbbe5d2-7e25-4973-bffe-2b9388a584d9)
+![image](https://github.com/pancake-llc/heart/assets/44673303/636fc6bd-66a1-423c-b0ac-e1152c6fb21b)
 
 
 Decrale ad unit variable in context you want to display ad and call method show of them
