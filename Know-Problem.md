@@ -1,3 +1,10 @@
+# Unable to resolve reference 'UnityEditor.iOS.Extensions.Xcode' on Windows
+
+https://github.com/googlesamples/unity-jar-resolver/issues/412
+
+- For quick fix, you can install "iOS Build Support" module from Unity Hub. That fixes the issue.
+
+
 # Non-secure network connections disabled in Player Settings
 
 - Non-secure network connections disabled in Player Settings
