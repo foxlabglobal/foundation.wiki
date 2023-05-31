@@ -121,7 +121,7 @@ namespace Pancake.SceneFlow
 ```
 
 Then syntax to show ad change to
-```csharp
+
 ```csharp
     rewarded.Context().Show()
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
@@ -132,7 +132,7 @@ Then syntax to show ad change to
             .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
             .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
 ```
-```
+
 
 
 There is a problem with applovin according to their docs
