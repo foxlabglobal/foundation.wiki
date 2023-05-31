@@ -120,6 +120,20 @@ namespace Pancake.SceneFlow
 }
 ```
 
+Then syntax to show ad change to
+```csharp
+```csharp
+    rewarded.Context().Show()
+            .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
+            .OnClosed(() => { Debug.Log("[ADVERTISING]: rewarded closed"); })
+            .OnLoaded(() => { Debug.Log("[ADVERTISING]: rewarded loaded"); })
+            .OnFaildedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failded to load"); })
+            .OnFaildedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failded to display"); })
+            .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
+            .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
+```
+```
+
 
 There is a problem with applovin according to their docs
 - Interstitial
