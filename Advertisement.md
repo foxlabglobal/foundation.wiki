@@ -87,6 +87,40 @@ changeNetworkEvent.Raise("admob");
             .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
 ```
 
+If in your game you can change the ad provider based on remote config.
+That is, you need to install both admob and applovin to be able to switch.
+
+Now you need to create a scriptable that contains both admobVariable and applovinVariable and has a method that returns the variable type based on the bool variable value received from the remote config.
+
+like this :
+
+```csharp
+using Pancake.Monetization;
+using Pancake.Scriptable;
+
+namespace Pancake.SceneFlow
+{
+    using UnityEngine;
+
+    [Searchable]
+    [CreateAssetMenu(fileName = "ad_reward_unit_wrapper.asset", menuName = "Pancake/AD/Reward Variable")]
+    [EditorIcon("scriptable_bind")]
+    public class RewardVariable : ScriptableObject
+    {
+        [SerializeField] private StringVariable remoteConfigUsingAdmob;
+        [SerializeField] private AdUnitVariable admobReward;
+        [SerializeField] private AdUnitVariable applovinReward;
+
+        public AdUnitVariable Context()
+        {
+            bool.TryParse(remoteConfigUsingAdmob, out bool usingAdmob);
+            return usingAdmob ? admobReward : applovinReward;
+        }
+    }
+}
+```
+
+
 There is a problem with applovin according to their docs
 - Interstitial
 > Fired when an interstitial ad is displayed (may not be received by Unity until the interstitial ad closes).
