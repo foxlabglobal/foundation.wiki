@@ -15,7 +15,6 @@
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
 - [Scene Flow](https://github.com/pancake-llc/heart/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/notification/wiki)
-- [Playfab](https://github.com/pancake-llc/heart/wiki/playfab)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Timer](https://github.com/pancake-llc/heart/wiki/timer)
