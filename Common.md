@@ -1,3 +1,1 @@
-- [Binary Search](https://github.com/pancake-llc/heart/wiki/Binary-Search)
-- [Magic Bag](https://github.com/pancake-llc/heart/wiki/Magic-Bag)
 - [Check Connection](https://github.com/pancake-llc/heart/wiki/Check-Connection)
