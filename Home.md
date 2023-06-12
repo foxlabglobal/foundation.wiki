@@ -11,7 +11,6 @@
 - [Common](https://github.com/pancake-llc/heart/wiki/common)
 - [Data](https://github.com/pancake-llc/heart/wiki/data)
 - [In-App-Purchase](https://github.com/pancake-llc/heart/wiki/iap)
-- [Facebook](https://github.com/pancake-llc/heart/wiki/facebook)
 - [Level Editor](https://github.com/pancake-llc/heart/wiki/level-editor)
 - [Level Base](https://github.com/pancake-llc/heart/wiki/level-base)
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
