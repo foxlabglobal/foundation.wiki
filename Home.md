@@ -1,6 +1,6 @@
 # Environment
 
-- unity 2022.2+
+- unity 2022.3+
 - scriptingBackend : IL2CPP
 - apiCompatibilityLevel : .NET Standard 2.1
 
