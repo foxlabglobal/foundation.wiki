@@ -17,7 +17,6 @@
 - [Notification](https://github.com/pancake-llc/notification/wiki)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
-- [Timer](https://github.com/pancake-llc/heart/wiki/timer)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
 - [Ugui](https://github.com/pancake-llc/heart/wiki/ugui)
 - [UniTask](https://github.com/pancake-llc/heart/wiki/unitask)
