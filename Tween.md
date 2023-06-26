@@ -8,8 +8,6 @@ Such as `Transform` can directly call the method with the `Action` prefix to cre
 
 Both `Tween` and `TweenAction` support chained calls to set properties, including `ease`, `isRelative`, `callback` and more.
 
-The detailed relationships of engine objects can be found in the [Code Architecture](./CodeArchitecture.png) diagram.
-
 * [Tween](#tween)
   * [Create Tween](#create-tween) 
   * [Append](#append)
