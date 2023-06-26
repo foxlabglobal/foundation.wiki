@@ -8,9 +8,9 @@ You can create empty UIButton via menu `Right Click` > `Pancake` > `UIButton`
 
 
 - TypeClick
- - `OnlySingleClick` : Only executed single click.
- - `OnlyDoubleClick` : Only executed double click
- - `LongClick` : (single click or long click), Execute button onClick event after a period of time. If onLongClick is already called then onClick will not be called again when you release your hand remove double click executed.
- - `Instant` : Normal click type (single click + double click). Single click will get executed before a double click (dual actions)
- - `Delayed` : If it's a double click, the single click will not executed use this if you want to make sure single click not execute before a double click the downside is that there is a delay when executing the single click (the delay is the double click register interval)
- - `Hold` : (single click or hold) Execute button onClick event as normal If hold is already called then onClick will not be called again when you release your hand remove double click executed
+  - `OnlySingleClick` : Only executed single click.
+  - `OnlyDoubleClick` : Only executed double click
+  - `LongClick` : (single click or long click), Execute button onClick event after a period of time. If onLongClick is already called then onClick will not be called again when you release your hand remove double click executed.
+  - `Instant` : Normal click type (single click + double click). Single click will get executed before a double click (dual actions)
+  - `Delayed` : If it's a double click, the single click will not executed use this if you want to make sure single click not execute before a double click the downside is that there is a delay when executing the single click (the delay is the double click register interval)
+  - `Hold` : (single click or hold) Execute button onClick event as normal If hold is already called then onClick will not be called again when you release your hand remove double click executed
