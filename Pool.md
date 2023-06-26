@@ -16,7 +16,7 @@ Class inherite from abstract class `ScriptableFactory`. It contains a `prefab` p
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/0e92737e-7440-40c4-a37c-536195aecece)
 
-
+ 
 ### Pool
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/4e73bf2c-b425-4405-afdf-fa9f798ec7d2)
@@ -26,3 +26,23 @@ Interface `IPool` will contain 3 main methods
 - `Prewarm` will receive the pool size to be initialized and perform initialization first. if a pool is already initialized it will not initialize again
 - `Request` request to get an element from pool
 - `Return` perform element return to pool
+
+
+### Usages
+
+Suppose you need to create pool for `GameObject`, create a `ScriptableObject` from `GameObjectPool`
+via menu `Create` > `Pancake` > `Misc` > `GameObjectPool`
+
+It will require a `ScriptableObject` created from `GameObjectFactory`
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/4d005e52-8e32-4b58-8b2c-70c5c00311b9)
+
+You will create GameObjectFactory via menu `Create` > `Pancake` > `Misc` > `GameObject Factory`
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/d2aa027c-e5f2-4d3d-b60d-b26e07ec6276)
+
+Now you just need to fill in the prefab field of the object to which you want to apply the pool.
+
+Name file GameObjectFactory, GameObjectPool you should match the object that will apply the pool to make it easy to find
+
+
