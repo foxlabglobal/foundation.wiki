@@ -353,50 +353,50 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
 
 * <details>
   <summary>
-    <code>Tween SetOnStart(Action OnStart)</code>
+    <code>Tween OnStart(Action OnStart)</code>
   </summary>
   
   >Sets the [OnStart] callback which is called when the Tween starts (Play or Rewind).
  
   ```C#
-  Tween.Create().SetOnStart(MyStartAction);
+  Tween.Create().OnStart(MyStartAction);
   ```
 </details>
 
 * <details>
   <summary>
-    <code>Tween SetOnComplete(Action OnComplete)</code>
+    <code>Tween OnComplete(Action OnComplete)</code>
   </summary>
   
   >Sets the [OnComplete] callback which is called when the Tween completes (Play or Rewind).
  
   ```C#
-  Tween.Create().SetOnComplete(MyCompleteAction);
+  Tween.Create().OnComplete(MyCompleteAction);
   ```
 </details>
 
 * <details>
   <summary>
-    <code>Tween SetOnStop(Action OnStop)</code>
+    <code>Tween OnStop(Action OnStop)</code>
   </summary>
   
   >Sets the [OnStop] callback which is called when the Tween stops (Play or Rewind).
  
   ```C#
-  Tween.Create().SetOnStop(MyStopAction);
+  Tween.Create().OnStop(MyStopAction);
   ```
 </details>
 
 * <details>
   <summary>
-    <code>Tween SetOnRecycle(Action OnRecycle)</code>
+    <code>Tween OnRecycle(Action OnRecycle)</code>
   </summary>
   
   >Sets the [OnRecycle] callback which is called when the Tween recycles.   
   >Tip: can use it to clear data bound to Tweens.
  
   ```C#
-  Tween.Create().SetOnRecycle(MyRecycleAction);
+  Tween.Create().OnRecycle(MyRecycleAction);
   ```
 </details>
 
@@ -412,20 +412,20 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
   >Only sets the TweenAction whose [ease] is Smooth.
  
   ```C#
-  Tween.Create().SetDefaultEase(TweenEase.ExponentialOut);
+  Tween.Create().SetEase(TweenEase.ExponentialOut);
   ``` 
 </details>
 
 * <details>
   <summary>
-    <code>Tween SetDefaultRelative(bool isRelative)</code>
+    <code>Tween SetRelative(bool isRelative)</code>
   </summary>
   
   >Sets the [isRelative] of Add or Append TweenActions, default false.  
   >Only sets the TweenAction whose [isRelative] is false.
  
   ```C#
-  Tween.Create().SetDefaultRelative(true);
+  Tween.Create().SetRelative(true);
   ``` 
 </details>
 
