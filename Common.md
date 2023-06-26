@@ -2,3 +2,4 @@
 - [C](https://github.com/pancake-llc/heart/wiki/C)
 - [C.Collection](https://github.com/pancake-llc/heart/wiki/C.Collection)
 - [C.Color](https://github.com/pancake-llc/heart/wiki/C.Color)
+- [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
