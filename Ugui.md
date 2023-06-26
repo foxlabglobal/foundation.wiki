@@ -1,56 +1,16 @@
-## Popup
+### `UIButton`
 
-### Store popup in addressable
-![image](https://user-images.githubusercontent.com/44673303/211753120-3f4e1d2e-ea94-4756-8491-0feb99303f43.png)
+You can create empty UIButton via menu `Right Click` > `Pancake` > `UIButton`
 
-To use popup with addressable, you need to import addressable package and enable `For Popup` option as shown above
+![image](https://github.com/pancake-llc/heart/assets/44673303/f8418ccb-9f52-43d2-bf14-7df3402be356)
 
-When using addressable you must mark the prefab popup as addressable and set it as `popup`
-
-![image](https://user-images.githubusercontent.com/44673303/211755872-e16ff984-fe7d-4085-aa40-89ce86713d01.png)
+![image](https://github.com/pancake-llc/heart/assets/44673303/d9ccb7d2-ed06-46fd-b5f0-8dedb58223fa)
 
 
-After marking as addressable you can find it in menu `Window` > `Asset Management` > `Addressables` > `Groups`
-
-![image](https://user-images.githubusercontent.com/44673303/211755510-4b7ea5b6-030c-4bbb-a2a5-079864addbd0.png)
-
-> Note: the addressable name will always have to match the name class. If you mark using the Mark As Popup button this will always be true
-
-### Store popup in resources
-![image](https://user-images.githubusercontent.com/44673303/211753179-6fd32469-9252-420b-b644-9f514bc8f937.png)
-
-To use popup with Resources, you need to disable the addressable module or disable the "For Popup" option as shown above
-
-When using with resources prefab your popup needs to be placed in the `Resources/Popup` folder
-
-![image](https://user-images.githubusercontent.com/44673303/211759048-f77d96b7-dc01-4f9b-bf9a-16aed7749d60.png)
-
-
-> Note: that the prefab name of the popup will have to match the name of the class
-
-
-### Syntax
-
-The syntax to use is quite simple
-
-> using Pancake.UI;
-
-```csharp
-Popup.Show<PopupSetting>();
-```
-
-```csharp
-Popup.Show<PopupSetting>(Callback);
-    
-private void Callback(PopupSetting popup)
-{
-  // TO_DO
-}
-```
-
-#### Where are popups spawn?
-
-You need to add the `PopupRootHolder` script to the canvas which will contain the entire popup
-
-![image](https://user-images.githubusercontent.com/44673303/211760840-1d8ac7d4-3cad-43bd-befc-3277769cf7c3.png)
-
+- TypeClick
+ - `OnlySingleClick` : Only executed single click.
+ - `OnlyDoubleClick` : Only executed double click
+ - `LongClick` : (single click or long click), Execute button onClick event after a period of time. If onLongClick is already called then onClick will not be called again when you release your hand remove double click executed.
+ - `Instant` : Normal click type (single click + double click). Single click will get executed before a double click (dual actions)
+ - `Delayed` : If it's a double click, the single click will not executed use this if you want to make sure single click not execute before a double click the downside is that there is a delay when executing the single click (the delay is the double click register interval)
+ - `Hold` : (single click or hold) Execute button onClick event as normal If hold is already called then onClick will not be called again when you release your hand remove double click executed
