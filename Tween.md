@@ -809,7 +809,7 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
 
 * <details>
   <summary>
-    <code>TweenAction SetOnStart(Action OnStart)</code>
+    <code>TweenAction OnStart(Action OnStart)</code>
   </summary>
   
   >Sets the [OnStart] callback which is called when the TweenAction starts (Play or Rewind).
@@ -817,7 +817,7 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
    
 * <details>
   <summary>
-    <code>TweenAction SetOnComplete(Action OnComplete)</code>
+    <code>TweenAction OnComplete(Action OnComplete)</code>
   </summary>
   
   >Sets the [OnComplete] callback which is called when the TweenAction completes (Play or Rewind).
