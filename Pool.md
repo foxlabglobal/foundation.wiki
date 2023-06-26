@@ -46,3 +46,20 @@ Now you just need to fill in the prefab field of the object to which you want to
 Name file GameObjectFactory, GameObjectPool you should match the object that will apply the pool to make it easy to find
 
 
+Now you can you by declaring a property of type `GameObejctPool`
+
+```csharp
+[SerializeField] private GameObjectPool coinFxPool;
+```
+
+Then
+
+```csharp
+coinFxPool.SetParent(newParent, true); // change parent
+
+...
+
+var coinFx = coinFxPool.Request(); // get from pool
+
+coinFxPool.Return(coinFx); // return to pool
+```
