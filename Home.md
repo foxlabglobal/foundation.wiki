@@ -14,7 +14,7 @@
 - [Level Systen](https://github.com/pancake-llc/heart/wiki/level-editor)
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
 - [Scene Flow](https://github.com/pancake-llc/heart/wiki/scene-flow)
-- [Notification](https://github.com/pancake-llc/notification/wiki)
+- [Notification](https://github.com/pancake-llc/heart/wiki/notification)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
