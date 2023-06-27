@@ -365,6 +365,19 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
 
 * <details>
   <summary>
+    <code>Tween OnUpdate(Action&ltfloat&gt OnUpdate)</code>
+  </summary>
+  
+  >Sets the [OnUpdate] callback which is called when the Tween updates (Play or Rewind).    
+  >The float param is the Tween time ranging between [0.0, 1.0].
+ 
+  ```C#
+  Tween.Create().OnUpdate(MyUpdateAction);
+  ```
+</details>
+
+* <details>
+  <summary>
     <code>Tween OnComplete(Action OnComplete)</code>
   </summary>
   
@@ -813,6 +826,15 @@ Both `Tween` and `TweenAction` support chained calls to set properties, includin
   </summary>
   
   >Sets the [OnStart] callback which is called when the TweenAction starts (Play or Rewind).
+</details>
+
+* <details>
+  <summary>
+    <code>TweenAction OnUpdate(Action&ltfloat&gt OnUpdate)</code>
+  </summary>
+  
+  >Sets the [OnUpdate] callback which is called when the TweenAction updates (Play or Rewind).    
+  >The float param is the TweenAction time ranging between [0.0, 1.0].
 </details>
    
 * <details>
