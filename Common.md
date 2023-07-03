@@ -3,4 +3,4 @@
 - [C.Collection](https://github.com/pancake-llc/heart/wiki/C.Collection)
 - [C.Color](https://github.com/pancake-llc/heart/wiki/C.Color)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
-- [BinarySearch](https://github.com/pancake-llc/heart/wiki/BinarySearch)
+- [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
