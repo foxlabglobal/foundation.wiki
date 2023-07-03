@@ -4,3 +4,4 @@
 - [C.Color](https://github.com/pancake-llc/heart/wiki/C.Color)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
+- [Bag](https://github.com/pancake-llc/heart/wiki/Magic-Bag)
