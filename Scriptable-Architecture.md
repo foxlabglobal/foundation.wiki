@@ -159,3 +159,6 @@ As the saying goes `No Silver Bullet`. ScriptableObject architecture will solve 
 Because ScriptableObject on Editor is also an asset like other assets: prefab, texture, material .. so I will also see the same "diseases" of assets.
  - Reference count : oh, does anyone use this file, I've been here for a long time but I'm too scared to delete it
  - Dependency : well do these ScriptableObject have any objects on the next scene ref? then is there any prefab that uses it, and then the ScriptableObject itself refs to other assets?
+
+To solve this problem we can use the reference search tools in unity
+
