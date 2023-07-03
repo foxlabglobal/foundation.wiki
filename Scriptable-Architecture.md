@@ -1,4 +1,4 @@
-### What
+## What
 Scriptable Objects are an immensely powerful yet often underutilized feature of Unity. Learn how to get the most out of this versatile data structure and build more extensible systems and data patterns. In this talk, Schell Games shares specific examples of how they have used the Scriptable Object for everything from a hierarchical state machine, to an event system, to a method of cross scene communication. [Video Source](
 https://www.youtube.com/watch?v=raQ3iHhE_Kk).
 
@@ -14,22 +14,22 @@ It was useful mostly for and while making Casual and Hyper casual game. Because 
 
 ### Characteristic
 
-#### Solve dependencies
+### Solve dependencies
 Avoid coupling your classes by using a reference to a common Scriptable object as a bridge or by using Scriptable Events.
 This is particularly true in the Hypercasual market for several reasons:
 - Many features are enabled/disabled through independent AB Tests. Therefore, we want to avoid noisy code and hardcoding our features into the core of our game. Having them “hooked” with an independent architecture makes it easy to add or remove them.
 -  Because you make a lot of games quickly, you want to reuse features as much as you can. Therefore, having features as “drag and drop” can be a huge time saver over the long run for things that generally don’t change too much across games
 
-#### Efficiency
+### Efficiency
 - Subscribe to what you need and have each class handle itself.
 - Reduce code complexity.
 - Avoid useless managers. Avoid creating new classes for simple behaviors
 - Be able to debug visually and have the game react in real time
 
 
-### Member
+## Member
 
-#### Scriptable Variable
+### Scriptable Variable
 A scriptable variable is a scriptable object of a certain type containing a value.
 Example string variable look like:
 
@@ -62,17 +62,87 @@ Or via short-cut `Alt + 1`
 ![image](https://github.com/pancake-llc/heart/assets/44673303/079d0d3e-9e51-45fb-bb5e-ab612ba1042f)
 
 
-Or use button create in property to create a new instance of that scriptable variable in the folder.
+Or use button create in property to create a new instance of that scriptable variable in the folder (`_Root/Scripts/Generated`). 
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/712a4f4a-ca2b-4e6d-938a-f05d38638232)
 
 
+When you are in play mode, the objects (and their component) that have registered to the `OnValueChanged` Event of a scriptable variable are display in the inspector.
 
+![image](https://github.com/pancake-llc/heart/assets/44673303/7a29b712-536e-4c4c-a97d-905f28dbb654)
+
+
+As you see 1 object registered to this variable. Object name is `Main Camera` and script is `Sample`
+
+
+### Scriptable List
+
+Lists are useful to avoid need a manager hold that list and we must access to manager to get list (high-coupling).
+
+![Screenshot_2](https://github.com/pancake-llc/heart/assets/44673303/b83d1fbc-7976-4d53-95d4-e40ed7de0b86)
+![Screenshot_3](https://github.com/pancake-llc/heart/assets/44673303/cd1b3d4b-89e1-49c4-a37f-b8cc9a085d23)
+
+
+- `Reset On` : When is this list cleared?
+   - `Scene Loaded`: whenever a scene is loaded. Ignores addtive scene loading
+   - `Application Start`: Reset once when the game starts
+
+
+In play mode, you can see all the elements that populate the list.
+
+In the Editor, ScriptableLists automatically clear themselves when exiting play mode
+
+
+You can create Scriptable List via menu `Create` > `Pancake` > `Scriptable` > `ScriptableLists`
+
+![Screenshot_1](https://github.com/pancake-llc/heart/assets/44673303/92b05733-9c2b-4bfb-afd6-e224283c91be)
+
+
+
+### Scriptable Event
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/88e50f3e-5fe4-4541-a183-bcb9d9e483d2)
 
+This ScriptableObject-based event system is our solution to create a solid game architecture and make objects communicate with each other, at the same time avoiding the use of the Singleton pattern.
+
+The reasons why we want to avoid using Singletons are multiple. They create rigid connections between different systems in the game, and that makes it so they can't exist separately and they will always depend on each other (i.e. SystemA always requires SystemB in the scene to work, and so on). This is of course hard to maintain and reuse, and makes testing individual systems harder without testing the whole game.
+
+How it works
+At the base of the system we have a series of ScriptableObjects that we call "Event Channels". They act as channels (like a radio) on which scripts can "broadcast" events. Other scripts can in turn listen to a specific channel, and they would pick that event up, and implement a reaction (callback) to it. The graph at the top of this page visualises this structure.
+
+Both the script that fires the event and the event listener are Monobehaviours. Since we are using the ScriptableObject Event Channel (which is an asset) to connect the 2 systems, those Monobehaviours can live in 2 different scenes in a completely independent way.
+
+For instance, an event can be raised when pressing a button, and broadcasted on a "Button_X_Pressed" Event Channel ScriptableObject. On the other hand, we can have one or more objects listening to this event and react with different functionality: one of them spawns some particles, one plays a sound, one starts a cutscene.
 
 
+You can create Scriptable Event via menu `Create` > `Pancake` > `Scriptable` > `Scriptable Event`
 
+![image](https://github.com/pancake-llc/heart/assets/44673303/e54057b6-4a00-425d-8451-e28a7ad21e08)
+
+
+- There are two types of scriptable events:
+  - Event with out param
+
+  ![image](https://github.com/pancake-llc/heart/assets/44673303/065dde62-82a2-49d0-a59f-d9eb7e9fc84d)
+
+  - Event with param (int, bool, float, string, vector2 ...)
+
+  ![image](https://github.com/pancake-llc/heart/assets/44673303/db724707-834d-4017-b247-45185926c819)
+
+Events can be triggered by code, unity actions or the inspector (via the raise button).
+
+Raising events in the inspector can be useful to quickly debug your game.
+
+
+To listen to these events when they are fired, you need to attach an Event `Listener component` (of the same type) to your GameObjects
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/f55139e9-b10f-4eea-b9d4-d526f161c873)
+
+- `Binding`
+  - `UNTIL_DESTROY`: Will register in `Awake()` and unsubscribe `OnDestroy()`
+  - `UNTIL_DISABLE`: Will register in `OnEnable()` and unsubscribe `OnDisable()`
+
+- `Disable after subscribing`: If true, will deactivate the GameObject after registering to the event. Useful for UI elements
+- `Event Respones`: here you can add multiple events and trigger things with unity events when they are fired.
 
 
