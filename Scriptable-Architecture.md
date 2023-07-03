@@ -41,8 +41,11 @@ Example string variable look like:
 
 - `Saved`: If true, the value of the variable will be saved to `Data` when it changes.
 
-- `Default Value`: if “Saved” is true, then you can set a default value. This  is used the first time you load from `Data` if there is no save yet.
+- `Default Value`: If “Saved” is true, then you can set a default value. This  is used the first time you load from `Data` if there is no save yet.
 
+- `Reset On`: When is this variable reset (or loaded, if saved)?
+   - `Scene Loaded`: Whenever a scene is loaded. Ignores Additive  scene loading. Use this if you want the variable to be reset if it is only used in a single scene.
+   - `Application Start`: Reset once when the game starts. Useful if you want changes made to the variable to persist across scenes.
 ![image](https://github.com/pancake-llc/heart/assets/44673303/88e50f3e-5fe4-4541-a183-bcb9d9e483d2)
 
 
