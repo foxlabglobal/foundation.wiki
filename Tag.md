@@ -9,7 +9,7 @@ Implement a gameobject identifier with a tag based ScriptableObject
 A MonoBehaviour that adds tags the ScriptableObject way to a GameObject.
 
 - Properties
-   - `Tags`: Get the tags associated with this GameObject as StringConstants in a ReadOnlyList<T>.
+   - `Tags`: Get the tags associated with this GameObject as `StringConstants` in a ReadOnlyList<T>. You can create `StringConstant` to use as tag via menu `Create` > `Pancake` > `Scriptable` > `ScriptableConstants` > `string`
 - Methods
    - `HasTag(string)`: Check if the tag provided is associated with this GameObject. return true if the tag exists, otherwise false.
    - `RemoveTag(string)`: Remove a tag from this GameObject.
