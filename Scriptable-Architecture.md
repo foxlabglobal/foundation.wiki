@@ -133,6 +133,12 @@ Events can be triggered by code, unity actions or the inspector (via the raise b
 
 Raising events in the inspector can be useful to quickly debug your game.
 
+When you in play mode, you can see all object that registered to that event:
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/f82cd04a-6878-40b0-a28f-3bbba7cf9d30)
+
+
+#### Event Listener
 
 To listen to these events when they are fired, you need to attach an Event `Listener component` (of the same type) to your GameObjects
 
@@ -143,6 +149,6 @@ To listen to these events when they are fired, you need to attach an Event `List
   - `UNTIL_DISABLE`: Will register in `OnEnable()` and unsubscribe `OnDisable()`
 
 - `Disable after subscribing`: If true, will deactivate the GameObject after registering to the event. Useful for UI elements
-- `Event Respones`: here you can add multiple events and trigger things with unity events when they are fired.
+- `Event Respones`: here you can add multiple events and trigger things with unity events when they are fired. You can also register to events directly from code.
 
 
