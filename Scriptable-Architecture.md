@@ -46,6 +46,29 @@ Example string variable look like:
 - `Reset On`: When is this variable reset (or loaded, if saved)?
    - `Scene Loaded`: Whenever a scene is loaded. Ignores Additive  scene loading. Use this if you want the variable to be reset if it is only used in a single scene.
    - `Application Start`: Reset once when the game starts. Useful if you want changes made to the variable to persist across scenes.
+
+- `Is Clamped`: Specific to `FloatVariable` and `IntVariable`, gives you the ability to clamp it if you need.
+
+- `Reset to initial value` which lets you quickly reset the value of the variable to the initial value.
+
+* _Notes: In the Editor, ScriptableVariables automatically reset to their initial value (the value in the inspector before entering play mode) when exiting play mode._
+
+To create a new variable, access via menu `Create` > `Pancake` > `Scriptable` > `ScriptableVariables`
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/1d8b0cfa-7ace-49f4-b3e4-a7b07581ee12)
+
+Or via short-cut `Alt + 1`
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/079d0d3e-9e51-45fb-bb5e-ab612ba1042f)
+
+
+Or use button create in property to create a new instance of that scriptable variable in the folder.
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/712a4f4a-ca2b-4e6d-938a-f05d38638232)
+
+
+
+
 ![image](https://github.com/pancake-llc/heart/assets/44673303/88e50f3e-5fe4-4541-a183-bcb9d9e483d2)
 
 
