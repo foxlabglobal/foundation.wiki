@@ -26,4 +26,27 @@ This is particularly true in the Hypercasual market for several reasons:
 - Avoid useless managers. Avoid creating new classes for simple behaviors
 - Be able to debug visually and have the game react in real time
 
+
+### Member
+
+#### Scriptable Variable
+A scriptable variable is a scriptable object of a certain type containing a value.
+Example string variable look like:
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/dbea44b1-a571-48fd-a202-767f57f12b6a)
+
+- `Value`: the current value of the variable. Can be changed in inspector, at runtime, by code or in unity events. Changing the value will trigger an event “OnValueChanged” that can be registered to by code. 
+
+- `Debug Log Enabled`: if true, will log in the console whenever this value is changed.
+
+- `Saved`: If true, the value of the variable will be saved to `Data` when it changes.
+
+- `Default Value`: if “Saved” is true, then you can set a default value. This  is used the first time you load from `Data` if there is no save yet.
+
 ![image](https://github.com/pancake-llc/heart/assets/44673303/88e50f3e-5fe4-4541-a183-bcb9d9e483d2)
+
+
+
+
+
+
