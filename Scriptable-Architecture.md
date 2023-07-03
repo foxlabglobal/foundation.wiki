@@ -151,3 +151,11 @@ To listen to these events when they are fired, you need to attach an Event `List
 - `Event Respones`: here you can add multiple events and trigger things with unity events when they are fired. You can also register to events directly from code.
 
 
+
+#### Issues
+
+As the saying goes `No Silver Bullet`. ScriptableObject architecture will solve coupling problems but it is not perfect in itself and has its own weaknesses.
+
+Because ScriptableObject on Editor is also an asset like other assets: prefab, texture, material .. so I will also see the same "diseases" of assets.
+ - Reference count : oh, does anyone use this file, I've been here for a long time but I'm too scared to delete it
+ - Dependency : well do these SOs have any objects on the next scene ref? then is there any prefab that uses it, and then the SO itself refs to other assets?
