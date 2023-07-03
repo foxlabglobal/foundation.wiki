@@ -8,7 +8,7 @@ using Pancake;
 ...
 
 var weights = new float[] {10, 15, 50, 6, 2};
-var bag = new MagicBag(weights);
+var bag = new Bag(weights);
 var itemIndex = bag.Take();
 ```
 
@@ -36,6 +36,6 @@ var items = new Item[] {
  new Item(){id = 3, name = "Item4", cost = 200, weight = 15},
 };
 
-var bag = new MagicBag<Item>(items, x => x.weight);
+var bag = new Bag<Item>(items, x => x.weight);
 var itemIndex = bag.Take();
 ```
