@@ -27,10 +27,10 @@ GameObject extensions related to tags
 - Methods
   - `GetTags(GameObject)`: Retrieves all tags for a given GameObject. A faster alternative to `gameObject.GetComponent<Tag>().Tags`. A ReadOnlyList<T> of tags stored as StringContants. Returns null if the GameObject does not have any tags or if the GameObject is disabled.
 
-Now you can use method GetTags directly from gameObject
-```csharp
-var results = gameObject.GetTags();
-```
+   Now you can use method GetTags directly from gameObject
+   ```csharp
+   var results = gameObject.GetTags();
+   ```
   - `HasTag(GameObject, string)`: Check if the tag provided is associated with this GameObject. Return true if the tag exists, otherwise false.
 
   - `HasAnyTag(GameObject, List<string>)`: Check if any of the tags provided are associated with this GameObject. Return true if any of the tags exist, otherwise false.
