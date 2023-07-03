@@ -16,6 +16,7 @@
 - [Scene Flow](https://github.com/pancake-llc/heart/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
+- [Scriptable Archirecture](https://github.com/pancake-llc/heart/wiki/scriptable-architecture)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
 - [Ugui](https://github.com/pancake-llc/heart/wiki/ugui)
