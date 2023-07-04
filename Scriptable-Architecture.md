@@ -227,7 +227,7 @@ What this happens is is the transition to SceneB where the ScriptableObject coin
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/d9629232-1623-4689-816b-0ee05823aff4) 
 
-[quote from roboryantron](http://www.roboryantron.com/2017/10/unite-2017-game-architecture-with.html
+[quote from roboryantron](http://www.roboryantron.com/2017/10/unite-2017-game-architecture-with.html)
 
 
 The inbuilt implementation of the scriptable architecture in heart already provides a ResetOn option to define this behavior more clearly
