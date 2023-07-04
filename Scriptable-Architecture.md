@@ -156,9 +156,21 @@ To listen to these events when they are fired, you need to attach an Event `List
 
 As the saying goes `No Silver Bullet`. ScriptableObject architecture will solve coupling problems but it is not perfect in itself and has its own weaknesses.
 
+#### 1.It's very difficult to find a reference
 Because ScriptableObject on Editor is also an asset like other assets: prefab, texture, material .. so I will also see the same "diseases" of assets.
  - Reference count : oh, does anyone use this file, I've been here for a long time but I'm too scared to delete it
  - Dependency : well do these ScriptableObject have any objects on the next scene ref? then is there any prefab that uses it, and then the ScriptableObject itself refs to other assets?
 
-To solve this problem we can use the reference search tools in unity
+To solve this problem we can use the reference search tools in unity.
 
+Inside heart also has a built-in tool called `Finder` you can open it with the keyboard shortcut `ctrl + k`.
+
+The strength of UnityEngine is its Serialization, ie the abstraction between script and data. Binding data to the script's behavior is done by unity at runtime.
+
+Ex:
+You write scripts, reference to prefab, in runtime spawn prefab to use
+
+- From the script, you only know that it will spawn, but who "injects" it, you don't know, just drag and drop the correct reference into the editor and use it.
+- From the Editor you won't know who the prefab is used by.
+
+#### 2.Data redundancy
