@@ -197,11 +197,42 @@ In essence, at runtime, ScriptableObject is also a C# object. It is created in a
 
 Suppose we have 3 scenes A, B and C
 
-+ `SceneA` : Ở SceneA ta có GameObjectA tham chiếu đến ScriptableObject đồng thời thay đổi giá trị của nó, sau đấy thực hiện chuyển sang SceneB
-+ `SceneB` : Ở SceneB không có gì cả mà chỉ thực hiện chuyển sang SceneC
-+ `SceneC` : Ở SceneC ta có GameObjectC tham chiếu đến ScriptableObject ở SceneA và thực hiện log ra giá trị hiện tại của nó.
++ `SceneA` : In SceneA we have a GameObjectA that references the ScriptableObject and changes its value, there is a button to switch to SceneB
++ `SceneB` : There is nothing in SceneB but only a button to switch to SceneC
++ `SceneC` : In SceneC we have a GameObjectC that references the ScriptableObject in SceneA and logs out its current value.
 
-Another note with these is that you may want to add [DontUnloadUnusedAsset](https://docs.unity3d.com/ScriptReference/HideFlags.html) to the HideFlags to make sure you do not lose state if nothing is referencing it.
+A strange behavior happens here, to be more specific we have a ScriptableObject declared as follows
+
+```csharp
+[CreateAssetMenu]
+public class DemoScriptable : ScriptableObject
+{
+    public int value;
+}
+```
+
+We create the scriptable from DemoScriptable and name it `Coin.asset` and change value default is 100.
+In SceneA We reference to Coin.asset and decrease 10 value
+
+
+The problem is that when going to `SceneC` the log output value is reset to default 100 instead of 90 after 10 is subtracted in `SceneA` 
+(Value of your scriptable is reset to the original state, it no longer contains the update state from sceneA).
+And more terrible is that it is not on the Editor, but only on the build in device.
+
+Actually it happens quite randomly sometimes it's 100, sometimes it's 90
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/9428e235-50c6-4d27-bdba-bbb69f3655bc)
+
+What this happens is is the transition to SceneB where the ScriptableObject coin is not being used by any Objects in this scene (no longer referencing the scriptable coin) resulting in the GC releasing the state of the scriptableObject which is no longer in use.
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/d9629232-1623-4689-816b-0ee05823aff4) 
+
+[quote from roboryantron](http://www.roboryantron.com/2017/10/unite-2017-game-architecture-with.html
+
+
+The inbuilt implementation of the scriptable architecture in heart already provides a ResetOn option to define this behavior more clearly
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/12d9eb31-85ca-45ed-8d56-07dd97394570)
 
 
 
