@@ -163,7 +163,7 @@ Because ScriptableObject on Editor is also an asset like other assets: prefab, t
 
 To solve this problem we can use the reference search tools in unity.
 
-Inside heart also has a built-in tool called `Finder` you can open it with the keyboard shortcut `ctrl + k`.
+Inside heart also has a built-in tool called `Finder` you can open it with the keyboard shortcut `ctrl + shift + k`.
 
 The strength of UnityEngine is its Serialization, ie the abstraction between script and data. Binding data to the script's behavior is done by unity at runtime.
 
@@ -174,3 +174,35 @@ You write scripts, reference to prefab, in runtime spawn prefab to use
 - From the Editor you won't know who the prefab is used by.
 
 #### 2.Data redundancy
+
+Over time the number of scriptables created is increasing. features update more, there will be many Events, old data is no longer used but new data still needs to be created for new feature.
+
+And sometimes the project is developed by more than one developer, each person will take care of a feature, they need event, data.. but didn't know it was already there, he continued to create a new one.
+
+#### 3.Stateization
+
+Actually this is not a scriptable object's own problem
+
+Programs can be severely stateful when the number of variables is too large and perform conditional forking for these variables. Looks a bit like the state machine in animator.
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/f5be4c61-c832-47f6-b464-2a661a518a88)
+
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/53ae5ae8-03e0-40eb-bb0e-e7db82b54d9a)
+
+
+#### Reference
+
+In essence, at runtime, ScriptableObject is also a C# object. It is created in a late-binding style (only if anyone uses it to create it, if not), and it will still be collected by GC if no one else refs to it.
+
+Suppose we have 3 scenes A, B and C
+
++ `SceneA` : Ở SceneA ta có GameObjectA tham chiếu đến ScriptableObject đồng thời thay đổi giá trị của nó, sau đấy thực hiện chuyển sang SceneB
++ `SceneB` : Ở SceneB không có gì cả mà chỉ thực hiện chuyển sang SceneC
++ `SceneC` : Ở SceneC ta có GameObjectC tham chiếu đến ScriptableObject ở SceneA và thực hiện log ra giá trị hiện tại của nó.
+
+Another note with these is that you may want to add [DontUnloadUnusedAsset](https://docs.unity3d.com/ScriptReference/HideFlags.html) to the HideFlags to make sure you do not lose state if nothing is referencing it.
+
+
+
+
