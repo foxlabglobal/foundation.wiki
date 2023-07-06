@@ -27,5 +27,7 @@ And this is the result
 ![image](https://github.com/pancake-llc/heart/assets/44673303/95fce477-238b-4fe7-ba36-74790ec1e6b3)
 
 
-Notes: that if you create `ProjectWindowMenuSettings` before creating `HierarchyMenuSettings` you won't see the ContextMenu to create `HierarchyMenuSettings` anymore so do create `HierarchyMenuSettings` first
+Notes: that if you create `ProjectWindowMenuSettings` before creating `HierarchyMenuSettings` you won't see the ContextMenu to create `HierarchyMenuSettings` anymore so do create `HierarchyMenuSettings` first.
+
+Also don't worry if you want to restore the context menus as they were, just delete the scriptable object file `ProjectWindowMenuSettings`
 
