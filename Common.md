@@ -5,5 +5,5 @@
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
 - [Bag](https://github.com/pancake-llc/heart/wiki/Bag)
-- [Context Menu Project](https://github.com/pancake-llc/heart/wiki/project-context)
-- [Context Menu Hierarchy](https://github.com/pancake-llc/heart/wiki/hierarchy-context)
+- [Project Context](https://github.com/pancake-llc/heart/wiki/project-context)
+- [Hierarchy Context](https://github.com/pancake-llc/heart/wiki/hierarchy-context)
