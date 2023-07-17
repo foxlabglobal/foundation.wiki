@@ -19,6 +19,7 @@
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
 - [Scriptable Archirecture](https://github.com/pancake-llc/heart/wiki/scriptable-architecture)
 - [Sound](https://github.com/pancake-llc/heart/wiki/sound)
+- [Social](https://github.com/pancake-llc/heart/wiki/social)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Tag](https://github.com/pancake-llc/heart/wiki/tag)
 - [Tween](https://github.com/pancake-llc/heart/wiki/tween)
