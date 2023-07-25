@@ -101,3 +101,30 @@ Example
 ```csharp
 C.GotoStore();
 ```
+
+
+### `HasFlagUnsafe`
+```csharp
+bool HasFlagUnsafe<TEnum>(TEnum lhs, TEnum rhs) where TEnum : unmanaged, Enum
+```
+Check if enum variable contains specified value or not?
+
+Example
+```csharp
+[Flags]
+private enum RaycastType
+{
+ Horizontal = 1 << 0,
+ Vertical = 1 << 1,
+ IntersectionTop = 1 << 2,
+ IntersectionBottom = 1 << 3,
+};
+
+...
+
+[SerializeField] private RaycastType raycastType = RaycastType.Horizontal | RaycastType.Vertical;
+
+...
+
+var result = C.HasFlagUnsafe(raycastType, RaycastType.Horizontal); // result = true
+```
