@@ -22,7 +22,7 @@
 - [Social](https://github.com/pancake-llc/heart/wiki/social)
 - [Spring](https://github.com/pancake-llc/heart/wiki/spring)
 - [Tag](https://github.com/pancake-llc/heart/wiki/tag)
-- [Tween](https://github.com/pancake-llc/heart/wiki/tween)
+- [Tween](https://github.com/KyryloKuzyk/PrimeTween)
 - [Ugui](https://github.com/pancake-llc/heart/wiki/ugui)
 - [UniTask](https://github.com/pancake-llc/heart/wiki/unitask)
 - [Know Issue](https://github.com/pancake-llc/heart/wiki/Know-Problem#non-secure-network-connections-disabled-in-player-settings)
