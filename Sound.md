@@ -50,10 +50,42 @@ You can now drag it into the AudioManager's pool property.
 - Sfx Volume: Use to change the sound effect volume
 
 
+![Screenshot_16](https://github.com/pancake-llc/heart/assets/44673303/2e29446e-d155-43b2-829a-5d05ce24c206)
+
+
+
 To perform audio play we will do the following
 
 Declare an Audio and use EventPlaySfx to perform play
 
 ```csharp
-sfxPlayChannel.Raise(audio);
+using Pancake.Scriptable;
+using Pancake.Sound;
+using UnityEngine;
+
+public class Demo : MonoBehaviour
+{
+    public Audio demonPunchAudio;
+    public ScriptableEventAudio sfxPlayEvent;
+    public ScriptableEventAudioHandle sfxStopEvent;
+    public ScriptableEventAudioHandle sfxPauseEvent;
+    public ScriptableEventAudioHandle sfxResumeEvent;
+    public ScriptableEventNoParam sfxStopAllEvent;
+    public FloatVariable sfxVolume;
+
+    private AudioHandle _handle;
+
+    public void Play() { _handle = sfxPlayEvent.Raise(demonPunchAudio); }
+
+    public void Pause() { sfxPauseEvent.Raise(_handle); }
+
+    public void Resume() { sfxResumeEvent.Raise(_handle); }
+
+    public void Stop() { sfxStopEvent.Raise(_handle); }
+    public void StopAll() { sfxStopAllEvent.Raise(); }
+    
+    public void Mute() { sfxVolume.Value = 0; }
+    
+    public void Unmute() { sfxVolume.Value = 1; }
+}
 ```
