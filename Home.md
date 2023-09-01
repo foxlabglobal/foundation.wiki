@@ -12,7 +12,7 @@
 - [Common](https://github.com/pancake-llc/heart/wiki/common)
 - [Data](https://github.com/pancake-llc/heart/wiki/data)
 - [In-App-Purchase](https://github.com/pancake-llc/heart/wiki/iap)
-- [Level Systen](https://github.com/pancake-llc/heart/wiki/level-editor)
+- [Level Systen](https://github.com/pancake-llc/heart/wiki/level-system)
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
 - [Scene Flow](https://github.com/pancake-llc/heart/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
