@@ -62,3 +62,43 @@ The `NumberInSegment` of the Special level is 1<br>
 
 So we have a schema formed according to the LevelSettings above which will be `N, N, N2, N2, B, N, N, N2, N2, S`
 Just like that, the level order will repeat according to this scheme
+
+
+#### Setup
+
+Prefab level need be mark as addressable and attach script implement LevelComponent
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/19762c9b-df4d-4c75-a050-a15baf241cbd)
+
+Create level setting and fill all info
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/65324921-61c1-4aec-8a41-41dccc64a67a)
+
+
+Create gameobject in persistent scene and attach component Level Coordinator
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/145d1ec9-9386-4d6b-a47a-2bc09886654b)
+
+
+#### Usages
+
+Bạn cần biết được index của level cần play hiện tại vì vậy chúng ta cần khai báo
+
+```csharp
+[SerializeField] private IntVariable currentLevelIndex;
+```
+
+Để thực hiện load level chúng ta cần khai báo event từ `ScriptableEventLoadLevel` nó phải trùng với event được gắn trong `LevelCoordiantor`.
+
+```csharp
+[SerializeField] private ScriptableEventLoadLevel loadLevelEvent;
+```
+
+Lúc này chúng ta có thể thực hiện load một level với index đã biết như sau
+```csharp
+var prefab = await loadLevelEvent.Raise(currentLevelIndex.Value);
+// bạn có thể sử dụng prefab để create instance ngay tại đây hoặc là lấy ra sử dụng ở một nơi khác bằng cách sử dụng thông qua event `ScriptableEventGetLevelCached`
+```
+
+
+
