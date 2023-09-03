@@ -97,7 +97,8 @@ To perform load level we need to declare event from `ScriptableEventLoadLevel` i
 Now we can load a level with a known index as follows
 ```csharp
 var prefab = await loadLevelEvent.Raise(currentLevelIndex.Value);
-// you can use prefab to create instance right here or use it somewhere else using event `ScriptableEventGetLevelCached`
+// you can use prefab to create instance right here 
+// or use it somewhere else using event `ScriptableEventGetLevelCached`
 ```
 
 
