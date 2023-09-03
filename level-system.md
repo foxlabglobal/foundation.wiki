@@ -82,22 +82,22 @@ Create gameobject in persistent scene and attach component Level Coordinator
 
 #### Usages
 
-Bạn cần biết được index của level cần play hiện tại vì vậy chúng ta cần khai báo
+You need to know the index of the current level to play, so we need to declare it
 
 ```csharp
 [SerializeField] private IntVariable currentLevelIndex;
 ```
 
-Để thực hiện load level chúng ta cần khai báo event từ `ScriptableEventLoadLevel` nó phải trùng với event được gắn trong `LevelCoordiantor`.
+To perform load level we need to declare event from `ScriptableEventLoadLevel` it must match the event attached in `LevelCoordiantor`.
 
 ```csharp
 [SerializeField] private ScriptableEventLoadLevel loadLevelEvent;
 ```
 
-Lúc này chúng ta có thể thực hiện load một level với index đã biết như sau
+Now we can load a level with a known index as follows
 ```csharp
 var prefab = await loadLevelEvent.Raise(currentLevelIndex.Value);
-// bạn có thể sử dụng prefab để create instance ngay tại đây hoặc là lấy ra sử dụng ở một nơi khác bằng cách sử dụng thông qua event `ScriptableEventGetLevelCached`
+// you can use prefab to create instance right here or use it somewhere else using event `ScriptableEventGetLevelCached`
 ```
 
 
