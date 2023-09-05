@@ -134,6 +134,12 @@ Then syntax to show ad change to
 ```
 
 
+Wrapper variable can create via menu `Create` > `Pancake` > `Misc` > `Advertising` > ...
+
+![image](https://github.com/pancake-llc/heart/assets/44673303/a68b41ce-3fc3-4cf5-b4e7-7a993ce52bb1)
+
+
+#### Notes
 
 There is a problem with applovin according to their docs
 - Interstitial
@@ -147,7 +153,6 @@ There is a problem with applovin according to their docs
 
 This results in Interstitial and Rewarded OnDisplayed callbacks being called at ad closed instead of when the ad is displayed as desired.
 
-#### Notes
 
 1. [Setting scripting symbols for Editor script compilation](https://docs.unity3d.com/Manual/CustomScriptingSymbols.html)
 
