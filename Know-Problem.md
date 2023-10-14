@@ -24,3 +24,24 @@ UnityWebRequestAsyncOperation UnityEngine.Networking.UnityWebRequest.SendWebRequ
 > Change value from `Not allowed` to `Allowed in development builds`
 >
 > ![image](https://user-images.githubusercontent.com/44673303/208608525-d500e01b-34c1-474b-83c0-c527b4734777.png)
+
+## Theme native popup
+
+<p style="text-align: center;"><img src="https://github.com/pancake-llc/foundation/assets/44673303/60e3f0a0-b93d-4173-9431-48337d207541" width="600" alt=""/></p>
+
+When you see your native popup looks like this, the reason is because the theme is specified in the AndroidManifest.xml file
+
+> <application android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+You can delete it or change it to
+
+> android:theme="@style/UnityThemeSelector"
+
+Unity's default AndroidManifest file will use `android:theme="@style/UnityThemeSelector"` but in some cases it is changed by 3rd parties so please check again.
+
+Result after change :
+
+<p style="text-align: center;"><img src="https://github.com/pancake-llc/foundation/assets/44673303/a8bfa230-e7fc-40df-9c95-15a8a41c0d42" width="600" alt=""/></p>
+
+
+
