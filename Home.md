@@ -14,6 +14,7 @@
 - [In-App-Purchase](https://github.com/pancake-llc/heart/wiki/iap)
 - [Level Systen](https://github.com/pancake-llc/heart/wiki/level-system)
 - [Linq](https://github.com/pancake-llc/heart/wiki/linq)
+- [Localization](https://github.com/pancake-llc/foundation/wiki/localization)
 - [Scene Flow](https://github.com/pancake-llc/heart/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/heart/wiki/notification)
 - [Pool](https://github.com/pancake-llc/heart/wiki/pool)
