@@ -28,4 +28,24 @@ You can access it through the wizard window `Tools` > `Pancake` > `Wizard` > `Lo
 - Button Plus : add language for selected locale asset
 - Button Minus : remove language in selected locale asset
 
+### Usages
+
+Attach locale component in to object you want to localization (ex: `LocaleTextComponent`, `LocaleFontComponent`, `LocaleMaterialComponent`...)
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/0ab3c6a9-2d85-45bb-b455-3278fb219e70)
+
+For example, here we will localize Text curent level in the game, we will add component `LocaleTextComponent` which will automatically receive components and properties if the object contains `Text` or `TextMeshProUGUI` component.
+
+We will drag the `LocaleText` asset into the variable or create it directly with the create button. If the text changes value like (Level 1, Level 2, level 3...) we will use format args because the text level here has only one arg so the Format Args array will only have one element. In localeText text_level we fill in the text as follows
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/277efa94-a800-48b5-adcd-795e8226847e)
+
+
+Now we want to change the value of the text level somewhere else, instead of declaring `TextMeshProUGUI` and changing the text as before, we will declare `LocaleTextComponent` and use the `UpdateArgs` function.
+
+```csharp
+[SerializeField] private LocaleTextComponent localeText;
+
+private void OnValueChanged(int level) { localeText.UpdateArgs($"{level + 1}"); }
+```
 
