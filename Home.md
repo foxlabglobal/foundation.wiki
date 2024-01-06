@@ -9,7 +9,7 @@
 - [App](https://github.com/pancake-llc/foundation/wiki/app)
 - [Advertisement](https://github.com/pancake-llc/foundation/wiki/advertisement)
 - [Anti Singleton](https://github.com/pancake-llc/foundation/wiki/anti-singleton)
-- [Build Report](https://github.com/pancake-llc/foundation/wiki/build-report)
+- [Project Auditor](https://github.com/pancake-llc/foundation/wiki/project-auditor)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
