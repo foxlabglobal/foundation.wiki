@@ -177,6 +177,65 @@ public class Spawner : MonoBehaviour
 }
 ```
 
+### Benchmark Update
+```csharp
+public class UpdateBenchmark
+{
+    private const float WARMUP_TIME = 5f;
+    private const float EXECUTION_TIME = 60f;
+
+    [UnityTest, Performance]
+    public IEnumerator UpdateManager_Benchmark()
+    {
+        Spawner.UseUpdateManager = true;
+        SceneManager.LoadScene("Update Manager");
+
+        var sampleGroup = new SampleGroup("Update Time", SampleUnit.Millisecond);
+
+        // Wait a frame for scene load
+        yield return null;
+
+        // Small idling before measurement starts
+        yield return new WaitForSecondsRealtime(WARMUP_TIME);
+
+        UpdateManager.StopWatchStoppedCallback += () => Measure.Custom(sampleGroup, UpdateManager.SW.Elapsed.TotalMilliseconds);
+
+        yield return new WaitForSecondsRealtime(EXECUTION_TIME);
+
+        UpdateManager.StopWatchStoppedCallback = null;
+    }
+
+    [UnityTest, Performance]
+    public IEnumerator TraditionalUpdate_Benchmark()
+    {
+        Spawner.UseUpdateManager = false;
+        SceneManager.LoadScene("Update Manager");
+
+        var sampleGroup = new SampleGroup("Update Time", SampleUnit.Millisecond);
+
+        // Wait a frame for scene load
+        yield return null;
+
+        // Add the helper monos
+        var go = new GameObject("Temp mono holder");
+        go.AddComponent<UpdateBenchmarkHelperJustBefore>();
+        go.AddComponent<UpdateBenchmarkHelperJustAfter>();
+
+        // Small idling before measurement starts
+        yield return new WaitForSecondsRealtime(WARMUP_TIME);
+
+        UpdateBenchmarkHelperJustAfter.StopWatchStoppedCallback += () => Measure.Custom(sampleGroup, UpdateBenchmarkHelperJustAfter.SW.Elapsed.TotalMilliseconds);
+
+        yield return new WaitForSecondsRealtime(EXECUTION_TIME);
+
+        UpdateBenchmarkHelperJustAfter.StopWatchStoppedCallback = null;
+    }
+}
+```
+
+
+
+### Result
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/2f8b3293-0d3c-4f02-9cc9-7854869c8210)
 
