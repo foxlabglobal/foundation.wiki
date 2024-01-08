@@ -78,5 +78,105 @@ public class ManagedMover : MonoBehaviour
 }
 ```
 
+```csharp
+public static class UpdateManager
+{
+    public static Stopwatch SW { get; private set; } = new Stopwatch();
+    public static Action StopWatchStoppedCallback;
+
+    static HashSet<ManagedMover> _updateables = new HashSet<ManagedMover>();
+
+    /// <summary>
+    /// Adds a <see cref="Mover"/> to the list of updateables
+    /// </summary>
+    /// <param name="obj">The object that will be added</param>
+    public static void Add(ManagedMover mover)
+    {
+        _updateables.Add(mover);
+    }
+
+    /// <summary>
+    /// Removes a <see cref="Mover"/> from the list of updateables
+    /// </summary>
+    /// <param name="obj">The object that will be removed</param>
+    public static void Remove(ManagedMover mover)
+    {
+        _updateables.Remove(mover);
+    }
+
+    class UpdateManagerInnerMonoBehaviour : MonoBehaviour
+    {
+        void Update()
+        {
+            SW.Restart();
+            foreach (var mover in _updateables)
+            {
+                mover.UpdateManager_Update();
+            }
+            SW.Stop();
+            StopWatchStoppedCallback?.Invoke();
+        }
+    }
+
+    #region Static constructor and field for inner MonoBehaviour
+
+    static UpdateManager()
+    {
+        var gameObject = new GameObject();
+        _innerMonoBehaviour = gameObject.AddComponent<UpdateManagerInnerMonoBehaviour>();
+#if UNITY_EDITOR
+        gameObject.hideFlags = HideFlags.HideInHierarchy | HideFlags.HideInInspector;
+        _innerMonoBehaviour.hideFlags = HideFlags.HideInHierarchy | HideFlags.HideInInspector;
+#endif
+    }
+    static UpdateManagerInnerMonoBehaviour _innerMonoBehaviour;
+
+    #endregion
+}
+```
+
+### Spawner
+
+```csharp
+public class Spawner : MonoBehaviour
+{
+	/// <summary>
+	/// Use this flags to change updating logic from manual to Unity
+	/// </summary>
+	public static bool UseUpdateManager { get; set; } = false;
+
+	/// <summary>
+	/// The prefab type that this script spawns
+	/// </summary>
+	[SerializeField]
+	GameObject _objectToSpawn;
+
+	void Start()
+	{
+		SpawnObjects(100);
+	}
+
+	/// <summary>
+	/// Will spawn count * count - 1 objects in the scene
+	/// </summary>
+	public void SpawnObjects(int count)
+	{
+		for(int i = 0; i < count * 2; i = i + 2)
+		{
+			for (int j = 0; j < count * 2; j = j + 2)
+			{
+				if (i == 2 && j == 2)
+					continue;
+				var go = 
+					Instantiate(_objectToSpawn,new Vector3(i, 0f, j), Quaternion.identity, transform);
+				if (UseUpdateManager) go.AddComponent<ManagedMover>();
+				else go.AddComponent<Mover>();
+			}
+		}
+	}
+}
+```
+
+
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/2f8b3293-0d3c-4f02-9cc9-7854869c8210)
 
