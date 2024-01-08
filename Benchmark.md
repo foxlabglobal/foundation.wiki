@@ -18,5 +18,65 @@ https://blog.unity.com/engine-platform/best-practices-from-the-spotlight-team-op
 
 ## Managed Update
 
+### Traditional
+```csharp
+public class Mover : MonoBehaviour
+{
+	float _speed;
+
+	void Awake()
+	{
+		_speed = Random.Range(1.0f, 1.1f);
+	}
+
+	void Update()
+	{
+		moveUpAndDown();
+	}
+
+	void moveUpAndDown()
+	{
+		var currPos = transform.position;
+		transform.position = new Vector3(currPos.x, Mathf.PingPong(Time.time * _speed, 10f), currPos.z);
+	}
+}
+```
+
+### Managed
+```csharp
+public class ManagedMover : MonoBehaviour
+{
+	float _speed;
+
+	void Awake()
+	{
+		_speed = Random.Range(1.0f, 1.1f);
+	}
+	
+	void OnEnable()
+	{
+		// Registers the script into the UpdateManager
+		UpdateManager.Add(this);
+	}
+
+	public void UpdateManager_Update()
+	{
+		moveUpAndDown();
+	}
+
+	void moveUpAndDown()
+	{
+		var currPos = transform.position;
+		transform.position = new Vector3(currPos.x, Mathf.PingPong(Time.time * _speed, 10f), currPos.z);
+	}
+
+	void OnDisable()
+	{
+		// Unregisters the script from the UpdateManager
+		UpdateManager.Remove(this);
+	}
+}
+```
+
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/2f8b3293-0d3c-4f02-9cc9-7854869c8210)
 
