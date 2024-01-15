@@ -43,7 +43,7 @@ When completed you click button `AddAdmobSymbol` to activation affect of admob p
 ![image](https://github.com/pancake-llc/heart/assets/44673303/a0cf8c96-65ae-4963-835c-874285a5b106)
 
 
-Decrale ad unit variable in context you want to display ad and call method show of them
+Declare ad unit variable in context you want to display ad and call method show of them
 
 ```c#
 public AdUnitVariable rewarded;
@@ -72,8 +72,8 @@ changeNetworkEvent.Raise("admob");
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: banner displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: banner closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: banner loaded"); })
-            .OnFaildedToLoad(() => { Debug.Log("[ADVERTISING]: banner failded to load"); })
-            .OnFaildedToDisplay(() => { Debug.Log("[ADVERTISING]: banner failded to display"); });
+            .OnFailedToLoad(() => { Debug.Log("[ADVERTISING]: banner failed to load"); })
+            .OnFailedToDisplay(() => { Debug.Log("[ADVERTISING]: banner failed to display"); });
 ```
 
 ```csharp
@@ -81,8 +81,8 @@ changeNetworkEvent.Raise("admob");
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: rewarded closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: rewarded loaded"); })
-            .OnFaildedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failded to load"); })
-            .OnFaildedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failded to display"); })
+            .OnFailedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failed to load"); })
+            .OnFailedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failed to display"); })
             .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
             .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
 ```
@@ -127,8 +127,8 @@ Then syntax to show ad change to
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: rewarded closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: rewarded loaded"); })
-            .OnFaildedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failded to load"); })
-            .OnFaildedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failded to display"); })
+            .OnFailedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failed to load"); })
+            .OnFailedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failed to display"); })
             .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
             .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
 ```
