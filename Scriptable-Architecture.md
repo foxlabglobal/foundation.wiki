@@ -242,7 +242,7 @@ What this happens is is the transition to SceneB where the ScriptableObject coin
 
 The built-in implementation of the scriptable architecture in heart already provides a ResetOn option to define this behavior more explicitly to help you avoid unexpected behavior that occurs on a real device differently than on the editor.
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/12d9eb31-85ca-45ed-8d56-07dd97394570)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/eff6ac92-26a1-4705-8f0d-9a07387a8181)
 
 
 
