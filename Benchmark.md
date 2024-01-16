@@ -171,7 +171,7 @@ public class Spawner : MonoBehaviour
 }
 ```
 
-### Benchmark Update
+### Benchmark method `Update`
 ```csharp
 public class UpdateBenchmark
 {
