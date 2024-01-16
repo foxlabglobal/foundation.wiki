@@ -64,7 +64,7 @@ Return a random value of index within [0..maxExclusive) (Read Only)
 
 maxExclusive = length of collections
 
-maxExcusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
+maxExclusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
 
 If maxExclusive equal 0, value of index 0 will be returned.
 
@@ -86,7 +86,7 @@ Return a random value of index within [0..maxExclusive) (Read Only)
 
 maxExclusive = length of collections
 
-maxExcusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
+maxExclusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
 
 If maxExclusive equal 0, value of index 0 will be returned.
 
@@ -109,7 +109,7 @@ Return a random value of index within [0..maxExclusive) (Read Only)
 
 maxExclusive = length of collections
 
-maxExcusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
+maxExclusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
 
 If maxExclusive equal 0, value of index 0 will be returned.
 
@@ -134,7 +134,7 @@ Return a random value of index within [0..maxExclusive) (Read Only)
 
 maxExclusive = length of collections
 
-maxExcusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
+maxExclusive is exclusive, so for example collections has 10 element will return a value of index between 0 and 9, each with approximately equal probability
 
 If maxExclusive equal 0, value of index 0 will be returned.
 
