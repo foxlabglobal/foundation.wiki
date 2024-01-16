@@ -150,7 +150,7 @@ When you in play mode, you can see all object that registered to that event:
 
 To listen to these events when they are fired, you need to attach an Event `Listener component` (of the same type) to your GameObjects
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/f55139e9-b10f-4eea-b9d4-d526f161c873)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/19203a21-2cd1-4e6f-a99b-486b341d5ef5)
 
 - `Binding`
   - `UNTIL_DESTROY`: Will register in `Awake()` and unsubscribe `OnDestroy()`
@@ -158,6 +158,7 @@ To listen to these events when they are fired, you need to attach an Event `List
 
 - `Disable after subscribing`: If true, will deactivate the GameObject after registering to the event. Useful for UI elements
 - `Event Respones`: here you can add multiple events and trigger things with unity events when they are fired. You can also register to events directly from code.
+- `Delay`: Time in seconds delay to call response
 
 
 
