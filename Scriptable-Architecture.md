@@ -32,7 +32,8 @@ This is particularly true in the Hypercasual market for several reasons:
 A scriptable variable is a scriptable object of a certain type containing a value.
 Example string variable look like:
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/dbea44b1-a571-48fd-a202-767f57f12b6a)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/7a51e1c8-ad9d-4d7f-b927-01257255627d)
+
 
 - `Value`: the current value of the variable. Can be changed in inspector, at runtime, by code or in unity events. Changing the value will trigger an event “OnValueChanged” that can be registered to by code. 
 
@@ -40,7 +41,10 @@ Example string variable look like:
 
 - `Saved`: If true, the value of the variable will be saved to `Data` when it changes.
 
-- `Default Value`: If “Saved” is true, then you can set a default value. This  is used the first time you load from `Data` if there is no save yet.
+![image](https://github.com/pancake-llc/foundation/assets/44673303/379dd037-9181-4ff5-9ea1-cbb0acdc9d3e)
+
+- `Default Value`: If "Saved" is true, then you can set a default value. This  is used the first time you load from `Data` if there is no save yet.
+- `Guid Create Mode`: If "Saved" is true, then you can choose `Mode` create `guid` `Auto` or `Manual`, If set to `Auto` then the `guid` value will be automatically generated using `System.Guid.NewGuid()`
 
 - `Reset On`: When is this variable reset (or loaded, if saved)?
    - `Scene Loaded`: Whenever a scene is loaded. Ignores Additive  scene loading. Use this if you want the variable to be reset if it is only used in a single scene.
