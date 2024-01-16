@@ -91,8 +91,9 @@ Lists are useful to avoid need a manager hold that list and we must access to ma
 
 
 - `Reset On` : When is this list cleared?
-   - `Scene Loaded`: whenever a scene is loaded. Ignores addtive scene loading
+   - `Scene Loaded`: whenever a scene is loaded. Ignores additive scene loading
    - `Application Start`: Reset once when the game starts
+   - `AdditiveSceneLoaded`: Whenever a scene loaded by `LoadSceneMode.Additive`. Use this option for compatibility with the use of `LoadSceneMode.Additive` instead of `LoadSingle` scene introduced in [scene flow](https://github.com/pancake-llc/foundation/wiki/scene-flow), to keep the variable's value reset behavior similar to `SceneLoaded`. If you are not using a flow load scene like in [scene flow](https://github.com/pancake-llc/foundation/wiki/scene-flow) or you are not sure how to reset the value when the load scene is adaptive, do not use this option.
 
 
 In play mode, you can see all the elements that populate the list.
