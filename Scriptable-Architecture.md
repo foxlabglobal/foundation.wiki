@@ -49,6 +49,7 @@ Example string variable look like:
 - `Reset On`: When is this variable reset (or loaded, if saved)?
    - `Scene Loaded`: Whenever a scene is loaded. Ignores Additive  scene loading. Use this if you want the variable to be reset if it is only used in a single scene.
    - `Application Start`: Reset once when the game starts. Useful if you want changes made to the variable to persist across scenes.
+   - `AdditiveSceneLoaded`: Whenever a scene loaded by `LoadSceneMode.Additive`. Use this option for compatibility with the use of `LoadSceneMode.Additive` instead of `LoadSingle` scene introduced in [scene flow](https://github.com/pancake-llc/foundation/wiki/scene-flow), to keep the variable's value reset behavior similar to `SceneLoaded`. If you are not using a flow load scene like in [scene flow](https://github.com/pancake-llc/foundation/wiki/scene-flow) or you are not sure how to reset the value when the load scene is adaptive, do not use this option.
 
 - `Is Clamped`: Specific to `FloatVariable` and `IntVariable`, gives you the ability to clamp it if you need.
 
