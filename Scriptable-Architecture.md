@@ -34,6 +34,9 @@ Example string variable look like:
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/7a51e1c8-ad9d-4d7f-b927-01257255627d)
 
+- `Category`: works similar to GameObject's Tag, You can create categories inside the scriptable wizard window
+
+- `Show In Wizard`: Open Scriptable Wizard and select this scriptable
 
 - `Value`: the current value of the variable. Can be changed in inspector, at runtime, by code or in unity events. Changing the value will trigger an event “OnValueChanged” that can be registered to by code. 
 
