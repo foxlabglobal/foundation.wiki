@@ -5,20 +5,18 @@ Struct helper reference to `GlobalComponent`. It provides the following support 
 - `GetAppFirstOpenTimestamp` : Returns `DateTime` of first open app
 - `Add` : Insert action in specified `UpdateMode`, `UpdateMode` is an enum that includes : 
   - Update
-  - LateUpdate
   - FixedUpdate
-  - WaitForFixedUpdate
-  - WaitForEndOfFrame
+  - LateUpdate
 
 Example: Call method `CalculatePower` inside `Update`
 ```csharp
-     App.Add(UpdateMode.Update, CalculatePower);
+     App.AddListener(UpdateMode.Update, CalculatePower);
 ``` 
 
 - `Remove` : Remove action in specified `UpdateMode`
 Example: remove method `CalculatePower` inside `Update` if it exists
 ```csharp
-     App.Remove(UpdateMode.Update, CalculatePower);
+     App.RemoveListener(UpdateMode.Update, CalculatePower);
 ``` 
 
 - `AddPauseCallback` : insert callback inside OnApplicationPause
@@ -68,19 +66,3 @@ Example: call `MoveRight` method after 2 second
 ``` 
 
 If you want to pause all , cancel all or resume full delay you can use `CancelAllDelay`, `PauseAllDelay`, `ResumeAllDelay`
-
-
-### Tick process
-
-Is a standalone loop on globalComponent
-
-- `Tick` same `Update`
-- `FixedTick` same `FixedUpdate`
-- `LateTick` same `LateUpdate`
-
-- `AddTick` : insert callback in Update loop on globalComponent
-- `FixedTick` : insert callback in FixedUpdate loop on globalComponent
-- `LateTick` : insert callback in LateTick loop on globalComponent
-- `RemoveTick` : remove callback in Update loop on globalComponent
-- `RemoveFixedTick` : remove callback in FixedUpdate loop on globalComponent
-- `RemoveLateTick` : remove callback in LateTick loop on globalComponent
