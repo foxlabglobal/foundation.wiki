@@ -3,7 +3,7 @@
 Struct helper reference to `GlobalComponent`. It provides the following support methods
 
 - `GetAppFirstOpenTimestamp` : Returns `DateTime` of first open app
-- `Add` : Insert action in specified `UpdateMode`, `UpdateMode` is an enum that includes : 
+- `AddListener` : Insert action in specified `UpdateMode`, `UpdateMode` is an enum that includes : 
   - Update
   - FixedUpdate
   - LateUpdate
@@ -13,7 +13,7 @@ Example: Call method `CalculatePower` inside `Update`
      App.AddListener(UpdateMode.Update, CalculatePower);
 ``` 
 
-- `Remove` : Remove action in specified `UpdateMode`
+- `RemoveListener` : Remove action in specified `UpdateMode`
 Example: remove method `CalculatePower` inside `Update` if it exists
 ```csharp
      App.RemoveListener(UpdateMode.Update, CalculatePower);
