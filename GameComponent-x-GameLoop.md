@@ -111,5 +111,10 @@ public class Player : MonoBehaviour
 }
 ```
 
+### Note
+
+In case you are not using `GameLoop` and you still want to update through `MonoBehaviour` but still want better performance as mentioned above you can still use managed updates managed by the `GlobalComponent` class provided through [App](https://github.com/pancake-llc/foundation/wiki/App)
+
+
 
 
