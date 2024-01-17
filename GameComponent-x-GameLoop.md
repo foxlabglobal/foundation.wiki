@@ -63,7 +63,6 @@ public class PlayerMoveComponent : MonoBehaviour, IUpdate
         GameLoop.AddListener(this);
     }
 
-
     public void OnUpdate()
     {
         // TO_DO
@@ -113,8 +112,27 @@ public class Player : MonoBehaviour
 
 ### Note
 
-In case you are not using `GameLoop` and you still want to update through `MonoBehaviour` but still want better performance as mentioned above you can still use managed updates managed by the `GlobalComponent` class provided through [App](https://github.com/pancake-llc/foundation/wiki/App)
+In case you are not using `GameLoop` and you still want to update through `MonoBehaviour` but still want better performance as mentioned above you can still use managed updates managed by the `GlobalComponent` class accessed through [App](https://github.com/pancake-llc/foundation/wiki/App)
 
+```csharp
+public class PlayerMoveComponent : MonoBehaviour, IUpdate
+{
+    private void Awake()
+    {
+        App.AddListener(UpdateMode.Update, OnUpdate);
+    }
+
+    public void OnUpdate()
+    {
+        // TO_DO
+    }
+
+    private void OnDisable()
+    {
+        App.RemoveListener(UpdateMode.Update, OnUpdate);
+    }
+}
+```
 
 
 
