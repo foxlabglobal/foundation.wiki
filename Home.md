@@ -6,6 +6,7 @@
 
 # Table of Contents
 - [Board](https://miro.com/app/board/uXjVMR9Km3g=/)
+- [Backup Restore](https://github.com/pancake-llc/foundation/wiki/backup-restore)
 - [App](https://github.com/pancake-llc/foundation/wiki/app)
 - [Advertisement](https://github.com/pancake-llc/foundation/wiki/advertisement)
 - [Anti Singleton](https://github.com/pancake-llc/foundation/wiki/anti-singleton)
