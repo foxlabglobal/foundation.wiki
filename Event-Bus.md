@@ -30,8 +30,8 @@ public class Player : MonoBehaviour
 
   private void Awake()
   {
-        _binding = new EventBinding<SampleEvent>(OnSampleEventCallback); // OnSampleEventCallback will be call when EventBus raise event `SampleEvent`
-        _binding.Add(OnSampleEventWithParamCallback);  // you can add more callback into _binding via `Add`
+    _binding = new EventBinding<SampleEvent>(OnSampleEventCallback); // OnSampleEventCallback will be call when EventBus raise event `SampleEvent`
+    _binding.Add(OnSampleEventWithParamCallback);  // you can add more callback into _binding via `Add`
   }
 
   private void OnEnable()
