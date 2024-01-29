@@ -63,6 +63,7 @@ public class Player : MonoBehaviour
 EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
 ```
 
+
 #### Once time event
 
 If you want the event to be called only once after `EventBus` raise instead of calling changing `Listen` to false or calling `UnRegister` you can use `AddCallback` callback added via this function will be automatically removed
@@ -82,4 +83,30 @@ You still need call Raise to send the message
 EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
 ```
 
-#### 
+#### Await another event raised
+
+```csharp
+public class Player : MonoBehaviour
+{
+  private void Awake()
+  {
+    StartCoroutine(CoroutineThatWaitsForEvent());
+  }
+
+  private IEnumerator CoroutineThatWaitsForEvent()
+  {
+    var awaiter = EventBus<SampleEvent>.NewAwaiter();
+    while (!awaiter.EventRaised) yield return null;
+    Debug.Log("Wait event raised completed!");
+    Debug.Log(awaiter.Payload.message);
+  }
+
+  public void RaiseSampleEvent()
+  {
+    EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
+  }
+}
+```
+
+Now when method `RaiseSampleEvent` called, event `SampleEvent` will be raised so awaiter in coroutine `CoroutineThatWaitsForEvent` will be passed and then "Wait event raised completed!" will be display in console
+
