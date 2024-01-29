@@ -30,10 +30,18 @@ public class Player : MonoBehaviour
 
   private void Awake()
   {
-     _binding = new EventBinding<SampleEvent>();
-     _binding.Add(OnSampleEventCallback); // OnSampleEventCallback will be call when EventBus raise event `SampleEvent`
-     _binding.Add(OnSampleEventWithParamCallback);
-     // you can add more callback into _binding
+        _binding = new EventBinding<SampleEvent>(OnSampleEventCallback); // OnSampleEventCallback will be call when EventBus raise event `SampleEvent`
+        _binding.Add(OnSampleEventWithParamCallback);  // you can add more callback into _binding via `Add`
+  }
+
+  private void OnEnable()
+  {
+    _binding.Listen = true; // Register with EventBus
+  }
+
+  private void OnDisable()
+  {
+    _binding.Listen = false; // UnRegister with EventBus
   }
 
   private void OnSampleEventCallback()
@@ -55,4 +63,4 @@ public class Player : MonoBehaviour
 EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
 ```
 
-
+####
