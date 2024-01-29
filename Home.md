@@ -13,6 +13,7 @@
 - [Benchmark](https://github.com/pancake-llc/foundation/wiki/benchmark)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
+- [Event Bus](https://github.com/pancake-llc/foundation/wiki/event-bus)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
 - [Game-Service](https://github.com/pancake-llc/foundation/wiki/game-service)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
