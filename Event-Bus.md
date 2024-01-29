@@ -63,4 +63,22 @@ public class Player : MonoBehaviour
 EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
 ```
 
-####
+#### Once time event
+
+If you want the event to be called only once after `EventBus` raise instead of calling changing `Listen` to false or calling `UnRegister` you can use `AddCallback` callback added via this function will be automatically removed
+
+```csharp
+EventBus<SampleEvent>.AddCallback(OnceTimeCallback);
+
+private void OnceTimeCallback()
+{
+  TO_DO
+}
+```
+
+You still need call Raise to send the message
+
+```csharp
+EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
+```
+
