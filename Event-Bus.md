@@ -107,3 +107,8 @@ public class Player : MonoBehaviour
 }
 ```
 
+### Benchmark
+
+Performance when create 1000 EventBinding<T> or Raise 1000 event
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/19fb2f3c-342b-40ed-924c-db3d3903929f)
