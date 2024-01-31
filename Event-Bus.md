@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
     WaitFor();
   }
 
-  private WaitFor()
+  private async void WaitFor()
   {
     var result = await EventBus<TestEvent>.GetAwaiter().Async();
     Debug.Log("Wait event raised completed!");
