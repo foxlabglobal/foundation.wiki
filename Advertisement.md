@@ -19,7 +19,10 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 3. Current Network:
     - the ad neitwork currently used to display ads
 4. GDPR:
-    - support [gdpr](https://developers.google.com/admob/unity/privacy/gdpr) for EU
+    - support [gdpr](https://developers.google.com/admob/unity/privacy/gdpr) for EU.
+    - You need set `Delay app measurement` is true in `GoogleMobileAdSettings`
+![image](https://developers.google.com/static/admob/images/unity_gma_inspector_delay_app_measurement.png)
+    - Note that you need to Set up a GDPR message in AdMob Dashboard. If you don't know how, you can take a look at the following [document](https://github.com/pancake-llc/foundation/files/14110302/CMP-implementation-best-practice-for-evaluating-impact-1.pdf)
 5. GDPR Test Mode:
     - set region debug into EU for display popup consent
 ### _ADMOB_
