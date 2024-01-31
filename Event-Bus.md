@@ -83,22 +83,21 @@ You still need call Raise to send the message
 EventBus<SampleEvent>.Raise(new SampleEvent() {damage = 10, message = "Enemy Attack"});
 ```
 
-#### Await another event raised
+#### Await event raised
 
 ```csharp
 public class Player : MonoBehaviour
 {
   private void Awake()
   {
-    StartCoroutine(CoroutineThatWaitsForEvent());
+    WaitFor();
   }
 
-  private IEnumerator CoroutineThatWaitsForEvent()
+  private WaitFor()
   {
-    var awaiter = EventBus<SampleEvent>.NewAwaiter();
-    while (!awaiter.EventRaised) yield return null;
+    var result = await EventBus<TestEvent>.GetAwaiter().Async();
     Debug.Log("Wait event raised completed!");
-    Debug.Log(awaiter.Payload.message);
+    Debug.Log(result.message); // will display "Enemy Attack" in the console
   }
 
   public void RaiseSampleEvent()
@@ -107,6 +106,4 @@ public class Player : MonoBehaviour
   }
 }
 ```
-
-Now when method `RaiseSampleEvent` called, event `SampleEvent` will be raised so awaiter in coroutine `CoroutineThatWaitsForEvent` will be passed and then "Wait event raised completed!" will be display in console
 
