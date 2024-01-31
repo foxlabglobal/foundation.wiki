@@ -6,7 +6,7 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 # Settings
 
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/c339cc87-672a-4608-afd5-c2e02ca0eb07)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/892ed846-ab42-4f9b-a10a-a64ebf5c0039)
 
 ### _BASIC_
 
@@ -18,7 +18,10 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 
 3. Current Network:
     - the ad neitwork currently used to display ads
-
+4. GDPR:
+    - support [gdpr](https://developers.google.com/admob/unity/privacy/gdpr) for EU
+5. GDPR Test Mode:
+    - set region debug into EU for display popup consent
 ### _ADMOB_
 ![image](https://github.com/pancake-llc/heart/assets/44673303/8d0fa93a-0880-4439-8618-d377c6c043bf)
 
