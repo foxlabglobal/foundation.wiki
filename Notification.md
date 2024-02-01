@@ -38,4 +38,17 @@ notiDailyChannel.Send();
 notiDailyChannel.Schedule();
 ```
 
+#### Notes
+
+Google recommends applications that require exact scheduling as a key feature to declare SCHEDULE_EXACT_ALARM and USE_EXACT_ALARM permissions.
+Applications that do not require exact scheduling and still declare these permissions are prohibited to publish on Google Play.
+For more information, refer to Google's policy on restricted permission requirement for [Exact Alarm API](https://support.google.com/googleplay/android-developer/answer/13161072?sjid=4970395232627262797-EU).
+
+[schedule-notifications-at-exact-time]
+https://docs.unity3d.com/Packages/com.unity.mobile.notifications@2.3/manual/Android.html#schedule-notifications-at-exact-time
+
+
+In Notification Setting disable `Add Use Exact Alarm Permission`
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/ad871403-a217-43f9-936d-a381a4627d22)
 
