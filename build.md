@@ -31,3 +31,6 @@ Android build pipeline setting. Now only support for Android platform
 <p style="text-align: center;"><img src="https://github.com/pancake-llc/foundation/assets/44673303/11eafa2e-9427-4e4f-9e3e-4772c9f0be1c" width="600"  alt=""/></p>
 
 <p style="text-align: center;"><img src="https://github.com/pancake-llc/foundation/assets/44673303/467c1082-3208-402c-abf4-7b0e3462ee93" width="600"  alt=""/></p>
+
+- Optimized Frame Facing
+  + According to [unity document](https://docs.unity3d.com/ScriptReference/PlayerSettings.Android-optimizedFramePacing.html) enable this option to allow Unity to evenly distribute frames for less variance in framerate, creating a smoother gameplay. But it also results in the FPS not being set up exactly as desired on the device and causing frame stuttering or [crash](https://forum.unity.com/threads/optimized-frame-pacing-freezes-crashing-on-android-6-0-and-earlier.896900/). [see here](https://forum.unity.com/threads/optimized-frame-pacing-makes-game-stutter-and-reduces-fps-on-low-end-devices.947628/)
