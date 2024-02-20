@@ -54,7 +54,7 @@ Name file GameObjectFactory, GameObjectPool you should match the object that wil
 
 - IsCacheSpawned : add object spawned by pool into managed list. You can return all spawned object by use method `ReturnAllSpawned`
 
-- RootIsUI : root holder pool will be place in worldspace or canvas space
+- RootIsUI : If RootIsUI is true the pool root object will be generated with RectTransform
 
 Now you can you by declaring a property of type `GameObejctPool`
 
