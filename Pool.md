@@ -35,7 +35,7 @@ via menu `Create` > `Pancake` > `Misc` > `GameObjectPool`
 
 It will require a `ScriptableObject` created from `GameObjectFactory`
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/4d005e52-8e32-4b58-8b2c-70c5c00311b9)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/628935f1-1a9f-4b31-a4ab-cd6a15f263f8)
 
 You will create GameObjectFactory via menu `Create` > `Pancake` > `Misc` > `GameObject Factory`
 
@@ -45,6 +45,16 @@ Now you just need to fill in the prefab field of the object to which you want to
 
 Name file GameObjectFactory, GameObjectPool you should match the object that will apply the pool to make it easy to find
 
+
+- ResetOn - Reset flag IsPrewarmed, clear pool container
+
+   + SceneLoaded : when the scene is loaded by LoadSceneMode.Single
+   + AdditiveSceneLoaded : when the scene is loaded by LoadSceneMode.Additive
+   + ApplicationStarts : Once, when the application starts.
+
+- IsCacheSpawned : add object spawned by pool into managed list. You can return all spawned object by use method `ReturnAllSpawned`
+
+- RootIsUI : root holder pool will be place in worldspace or canvas space
 
 Now you can you by declaring a property of type `GameObejctPool`
 
