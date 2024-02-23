@@ -26,7 +26,7 @@
 - [Notification](https://github.com/pancake-llc/foundation/wiki/notification)
 - [Pool](https://github.com/pancake-llc/foundation/wiki/pool)
 - [Project Auditor](https://github.com/pancake-llc/foundation/wiki/project-auditor)
-- [Scriptable Archirecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
+- [Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
 - [Social](https://github.com/pancake-llc/foundation/wiki/social)
 - [Spring](https://github.com/pancake-llc/foundation/wiki/spring)
