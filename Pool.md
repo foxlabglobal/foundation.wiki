@@ -91,15 +91,8 @@ public class Enemy: MonoBehaviour, IPoolable
 	
 	private float _currentHP = 0f;
 	
-	// Awake will be called on first prefab.Request()
-	private void Awake() 
-	{
-		OnRequest();
-	}
-		
 	/// <summary>
-	/// This method will be called on 2nd Request call.
-	/// Use Unity's Awake method for first initialization and this method for others
+	/// This method will be called before Awake
 	/// </summary>
 	public void OnRequest()
 	{
