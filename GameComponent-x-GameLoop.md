@@ -30,25 +30,34 @@ Improves performance (a bit) as each MonoBehaviour 'magic' Fixed/Late/Update met
 
 about better loop control is because it provides more points to be able to run the loop like:
 
-- EarlyUpdate (start works here)
-- FixedUpdate (normal FixedUpdate)
-- PreUpdate (before calling update)
-- Update (normal Update)
-- PreLateUpdate (normal LateUpdate)
-- PostLateUpdate (end works here)
-
+| GameLoop        | Timing                             |
+|-----------------|------------------------------------|
+| Initialize      | Early PlayerLoop.Initialization    |
+| PostInitialize  | Late PlayerLoop.Initialization     |
+| Start           | Before MonoBehaviour.Start()       |
+| PostStart       | After MonoBehaviour.Start()        |
+| FixedUpdate     | Before MonoBehaviour.FixedUpdate() |
+| PostFixedUpdate | After MonoBehaviour.FixedUpdate()  |
+| Update          | Before MonoBehaviour.Update()      |
+| PostUpdate      | After MonoBehaviour.Update()       |
+| LateUpdate      | Before MonoBehaviour.LateUpdate()  |
+| PostLateUpdate  | After MonoBehaviour.LateUpdate()   |
 
 
 #### Usages
 
 We will have interfaces corresponding to each time you want to run the update loop. You just need to implement the corresponding interface to use
 
-- IEarlyUpdate
-- IFixedUpdate
-- IPreUpdate
-- IUpdate
-- IPreLateUpdate
-- IPostLateUpdate
+- IInitialize : 
+- IPostInitialize : 
+- IStart : 
+- IPostStart : 
+- IFixedUpdate : 
+- IPostFixedUpdate : 
+- IUpdate : 
+- IPostUpdate : 
+- ILateUpdate : 
+- IPostLateUpdate : 
 
 Now you need to add it to the `PlayerLoop` class do this in the `foundation` which is `GameLoop`
 
@@ -60,7 +69,7 @@ public class PlayerMoveComponent : MonoBehaviour, IUpdate
 {
     private void Awake()
     {
-        GameLoop.AddListener(this);
+        GameLoop.Register(this);
     }
 
     public void OnUpdate()
@@ -73,7 +82,7 @@ public class PlayerMoveComponent : MonoBehaviour, IUpdate
 You can unsubscribe with 
 
 ```csharp
-GameLoop.RemoveListener(this);
+GameLoop.UnRegister(this);
 ```
 
 On Editor, all update-loop will be automatically unregistered when exiting `playmode`.
@@ -89,7 +98,7 @@ public class PlayerMoveComponent : IUpdate
     public static PlayerMoveComponent Rent()
     {
         var playerMove = new PlayerMoveComponent();
-        GameLoop.AddListener(playerMove);
+        GameLoop.Register(playerMove);
         return playerMove;
     }
 
@@ -101,12 +110,12 @@ public class PlayerMoveComponent : IUpdate
 ```
 
 ```csharp
-public class Player : MonoBehaviour
+public class Demo : MonoBehaviour
 {
-    private void Start()
-    {
-        PlayerMoveComponent.Rent();
-    }
+    private PlayerMoveComponent _playerMoveComponent;
+    private void OnEnable() { _playerMoveComponent = PlayerMoveComponent.Rent(); }
+
+    private void OnDisable() { GameLoop.Unregister(_playerMoveComponent); }
 }
 ```
 
