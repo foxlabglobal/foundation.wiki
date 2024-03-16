@@ -9,6 +9,7 @@
 - [App](https://github.com/pancake-llc/foundation/wiki/app)
 - [Advertisement](https://github.com/pancake-llc/foundation/wiki/advertisement)
 - [Anti Singleton](https://github.com/pancake-llc/foundation/wiki/anti-singleton)
+- [Async Raycast](https://github.com/pancake-llc/foundation/wiki/async-raycast)
 - [Backup Restore](https://github.com/pancake-llc/foundation/wiki/backup-restore)
 - [Benchmark](https://github.com/pancake-llc/foundation/wiki/benchmark)
 - [Build](https://github.com/pancake-llc/foundation/wiki/build)
