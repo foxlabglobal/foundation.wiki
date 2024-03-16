@@ -51,3 +51,25 @@ private void OnAsyncRaycastComplete(AsyncRaycastCallbackResult result)
 }
 ```
 
+
+#### Example
+```csharp
+        private RaycastTicket _previousRaycastTicket = RaycastTicket.Invalid;
+
+        public void UpdateAsyncRaycasts()
+        {
+            if (RaycastManager.instance == null) return;
+
+            if (_previousRaycastTicket.IsValid())
+            {
+                if (RaycastManager.instance.GetRaycastResult(_previousRaycastTicket, out var hit)) OnRaycastHit(hit);
+            }
+
+            _previousRaycastTicket = RaycastManager.instance.RequestRaycast(transform.position + Vector3.up, Vector3.down, 10f);
+        }
+
+        private void OnRaycastHit(RaycastHit hit)
+        {
+            // TO_DO
+        }
+```
