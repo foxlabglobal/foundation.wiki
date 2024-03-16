@@ -1,6 +1,6 @@
 ### What
 
-Better way improve performance for `Physics.Raycast`
+Better way improve performance for `Physics.Raycast` using `RaycastCommand` and `Job`
 
 
 ### Usage 
