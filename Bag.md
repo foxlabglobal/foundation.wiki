@@ -3,39 +3,27 @@ Provide get item in array with weighted probability.
 - Sample1
 
 ```csharp
-using Pancake;
 
-...
+var bag = new Bag<string>(
+            new BagItem<string> {item = "a", weight = 0.3f},
+            new BagItem<string> {item = "b", weight = 0.6f},
+            new BagItem<string> {item = "c", weight = 0.14f});
 
-var weights = new float[] {10, 15, 50, 6, 2};
-var bag = new Bag(weights);
-var itemIndex = bag.Take();
+bag.Pick(); // take random item form bag
+bag.Pop(); // take random item form bag and remove it
 ```
 
 
 - Sample2
 
 ```csharp
-using Pancake;
+[SerializeField] private Bag<string> bag; // initialize bag outside inspector
 
-...
-
-public class Item
+private void Start()
 {
- public int id;
- public string name;
- public int cost;
- public float weight;
+    bag.Initialize(); // you need to call Initialize when using inspector to initialize the bag, not new
+
+    bag.Pick(); // take random item form bag
+    bag.Pop(); // take random item form bag and remove it
 }
-
-
-var items = new Item[] {
- new Item(){id = 0, name = "Item1", cost = 100, weight = 8},
- new Item(){id = 1, name = "Item2", cost = 50, weight = 20},
- new Item(){id = 2, name = "Item3", cost = 1000, weight = 2},
- new Item(){id = 3, name = "Item4", cost = 200, weight = 15},
-};
-
-var bag = new Bag<Item>(items, x => x.weight);
-var itemIndex = bag.Take();
 ```
