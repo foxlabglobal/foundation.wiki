@@ -1,5 +1,8 @@
 Provide get item in array with weighted probability.
 
+![image](https://github.com/pancake-llc/foundation/assets/44673303/bf4de2cf-d60b-476d-9131-e915c74cd876)
+
+
 - Sample1
 
 ```csharp
