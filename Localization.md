@@ -1,14 +1,21 @@
 You can access it through the wizard window `Tools` > `Pancake` > `Wizard` > `Localization`
 
-![image](https://github.com/pancake-llc/foundation/assets/44673303/b85310fa-de1c-4ed2-bdb9-041659c2a169)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/c987b077-f6c6-4c6f-aa2f-4f8e2a59ceae)
 
 
 ### Setting
 
 - Avaiable Languages: List of languages supported in game localization
+- Detect Device Language: First time open app using device language to display locale
 - Import Location: Path to directory to import/export data from csv files
-- Google Credential: API Key được tạo từ menu Credentials trong API & Serivices trên Google Play Cloud Console
+- Google Translate API Key: API Keys are generated from the Credentials menu in API & Serivces on the Google Play Cloud Console
+
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/85a8bc4a-cafb-4b35-9928-a038c699eebd)
+
+- Spreasheet Key: your google sheet identifier, from your browser's address bar, you can extract your Google Sheet identifier. The format is like this:
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/e0dc99c3-c3fe-4f88-96df-da2382162081)
+
 
 ### Explore
 
