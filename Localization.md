@@ -16,6 +16,25 @@ You can access it through the wizard window `Tools` > `Pancake` > `Wizard` > `Lo
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/e0dc99c3-c3fe-4f88-96df-da2382162081)
 
+- Service Account Credential
+
+First, visit [Google API Console](https://console.cloud.google.com/). Pick `API & Services` > `Credentials` from sidebar menu.
+
+Create project if you don't have any. Then pick `Create Credentials` > `Service Account`.
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/77642954-41a5-4341-94ff-4cf00235caf8)
+
+Then please fill in all information
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/331abeaf-4ce1-4162-bacc-349f830face0)
+
+Then create successful now you can get key service account Credential by click your new service account and select `Keys` tab. Pick `Add Key` > `Create New Key`.
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/b7c4d32d-7b20-42b4-9b78-c2546f5ac8f5)
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/a7f8a01f-0fde-4786-b9aa-6d29af7c8f3b)
+
+After you have downloaded this key, copy its contents and fill in the `Service Account Credential` field
 
 ### Explore
 
