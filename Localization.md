@@ -36,6 +36,16 @@ Then create successful now you can get key service account Credential by click y
 
 After you have downloaded this key, copy its contents and fill in the `Service Account Credential` field
 
+**Note that you need to enable Google Sheet API service on google cloud console**
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/6c63f594-612c-4ae1-9fd9-e6963ed55b3c)
+
+Now go back to your google sheet and share this sheet with the email of the service account you just created so this account has access
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/852f6b2f-df09-454d-95e9-2bd2acdfb546)
+
+At this point, you can press the import button right next to the spreadsheet field to retrieve all the data from the google sheet and create new locale text if not available. If available, the content will be updated, including changes. like adding a new language
+
 ### Explore
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/a845bea7-16eb-4397-9751-8fc321693fe5)
