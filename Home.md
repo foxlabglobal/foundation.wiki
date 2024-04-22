@@ -26,6 +26,7 @@
 - [Notification](https://github.com/pancake-llc/foundation/wiki/notification)
 - [Pool](https://github.com/pancake-llc/foundation/wiki/pool)
 - [Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
+- [Weaknesses of scriptableObject architecture](https://github.com/pancake-llc/foundation/wiki/weaknesses-scriptable-architecture)
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
 - [Social](https://github.com/pancake-llc/foundation/wiki/social)
 - [Spring](https://github.com/pancake-llc/foundation/wiki/spring)
