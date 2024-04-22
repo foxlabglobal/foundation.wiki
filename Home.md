@@ -25,7 +25,6 @@
 - [Scene Flow](https://github.com/pancake-llc/foundation/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/foundation/wiki/notification)
 - [Pool](https://github.com/pancake-llc/foundation/wiki/pool)
-- [Project Auditor](https://github.com/pancake-llc/foundation/wiki/project-auditor)
 - [Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
 - [Social](https://github.com/pancake-llc/foundation/wiki/social)
