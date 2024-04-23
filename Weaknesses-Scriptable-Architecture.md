@@ -22,4 +22,5 @@ The true solution would be to have no runtime `ScriptableObject`. There is no be
 - `ScriptableObject` grows like mushrooms after the rain. This gradually causes the project to swell and become difficult to control
 
 
-Remember to always avoid overusing `SciptableObject` and relying entirely on it, it should be in its right place to resolve dependencies
+Remember to always avoid overusing `SciptableObject` and relying entirely on it, it should be in its right place to resolve dependencies.
+It will still be used in foundation but it needs to change
