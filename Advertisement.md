@@ -26,16 +26,19 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 5. GDPR Test Mode:
     - set region debug into EU for display popup consent
 ### _ADMOB_
-![image](https://github.com/pancake-llc/heart/assets/44673303/8d0fa93a-0880-4439-8618-d377c6c043bf)
 
 Install admob sdk via button `Install_AdmobSdk` waiting for install package completed.
 When completed you click button `AddAdmobSymbol` to activation affect of admob plugin
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/bebecdc0-d5c2-461d-9fc2-59cbdbdb585a)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/fc6437f3-41c2-4d5a-b65f-10d574c5320f)
+
+![image](https://github.com/pancake-llc/foundation/assets/44673303/ebe8e1de-3ffb-429c-93cb-22db86a1edf9)
+
 
 ### _APPLOVIN_
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/effa89ce-c279-4573-910e-1479ff502252)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/785c43d1-fd99-405a-9c38-931d69ba1270)
+
 
 1. Age Restrictd User
 
@@ -49,14 +52,13 @@ When completed you click button `AddAdmobSymbol` to activation affect of admob p
 ![image](https://github.com/pancake-llc/heart/assets/44673303/a0cf8c96-65ae-4963-835c-874285a5b106)
 
 
-Declare ad unit variable in context you want to display ad and call method show of them
+Call ad unit via Advertising
 
 ```c#
-public AdUnitVariable rewarded;
-
-...
-
-rewarded.Show();
+Advertising.Banner?.Show();
+(Advertising.Banner as IBannerHide)?.Hide()
+Advertising.Inter?.Show();
+Advertising.Reward?.Show();
 ```
 
 
@@ -65,16 +67,14 @@ rewarded.Show();
 - by default applovin will be used to show ad, you can use the following syntax to change network use to show ad
 
 ```c#
-[SerializeField] private ScriptableEventString changeNetworkEvent;
-
-changeNetworkEvent.Raise("admob");
+Advertising.ChangeNetwork("admob");
 ```
 
 
 ## Chain method
 
 ```csharp
-      banner.Show()
+      Advertising.banner.Show()
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: banner displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: banner closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: banner loaded"); })
@@ -83,7 +83,7 @@ changeNetworkEvent.Raise("admob");
 ```
 
 ```csharp
-    rewarded.Show()
+    Advertising.Reward.Show()
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: rewarded closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: rewarded loaded"); })
@@ -92,58 +92,6 @@ changeNetworkEvent.Raise("admob");
             .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
             .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
 ```
-
-If in your game you can change the ad provider based on remote config.
-That is, you need to install both admob and applovin to be able to switch.
-
-Now you need to create a scriptable that contains both admobVariable and applovinVariable and has a method that returns the variable type based on the bool variable value received from the remote config.
-
-like this :
-
-```csharp
-using Pancake.Monetization;
-using Pancake.Scriptable;
-
-namespace Pancake.SceneFlow
-{
-    using UnityEngine;
-
-    [Searchable]
-    [CreateAssetMenu(fileName = "ad_reward_unit_wrapper.asset", menuName = "Pancake/AD/Reward Variable")]
-    [EditorIcon("scriptable_bind")]
-    public class RewardVariable : ScriptableObject
-    {
-        [SerializeField] private StringVariable remoteConfigUsingAdmob;
-        [SerializeField] private AdUnitVariable admobReward;
-        [SerializeField] private AdUnitVariable applovinReward;
-
-        public AdUnitVariable Context()
-        {
-            bool.TryParse(remoteConfigUsingAdmob, out bool usingAdmob);
-            return usingAdmob ? admobReward : applovinReward;
-        }
-    }
-}
-```
-
-Then syntax to show ad change to
-
-```csharp
-    rewarded.Context().Show()
-            .OnDisplayed(() => { Debug.Log("[ADVERTISING]: rewarded displayed"); })
-            .OnClosed(() => { Debug.Log("[ADVERTISING]: rewarded closed"); })
-            .OnLoaded(() => { Debug.Log("[ADVERTISING]: rewarded loaded"); })
-            .OnFailedToLoad(() => { Debug.Log("[ADVERTISING]: rewarded failed to load"); })
-            .OnFailedToDisplay(() => { Debug.Log("[ADVERTISING]: rewarded failed to display"); })
-            .OnCompleted(() => { Debug.Log("[ADVERTISING]: rewarded completed"); })
-            .OnSkipped(() => { Debug.Log("[ADVERTISING]: rewarded skipped"); });
-```
-
-
-Wrapper variable can create via menu `Create` > `Pancake` > `Misc` > `Advertising` > ...
-
-![image](https://github.com/pancake-llc/heart/assets/44673303/a68b41ce-3fc3-4cf5-b4e7-7a993ce52bb1)
-
 
 #### Notes
 
