@@ -34,7 +34,7 @@ You need enter google play store public key of you app and click button `Validat
 
 Generate all product as asset contains event purchase success and purchase faild. You need to fill in two fields `OnPurchaseSuccess` and `OnPurchaseFaild` to process for purchase
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/21b51ac5-41df-49a6-a16c-731ca03bd912)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/42500303-b1e6-43a7-9e2f-68b7da2de05c)
 
 The input data type here will be `IAPpurchaseSuccess` and `IAPpurchaseFaild` these are two abstract classes so you need to create inherited classes to handle separate transactions.
 
@@ -71,21 +71,19 @@ public class IAPRemoveAdPurchaseFaild : IAPPurchaseFaild
 
 ## Purchase
 
-You need place IAPManager in persistance scene. and setup event listener for it
+You need place IAPManager in persistance scene. Like this
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/b2204889-c321-4edd-931f-63742173959c)
+![image](https://github.com/pancake-llc/foundation/assets/44673303/7dd1c888-a2db-4944-9eaf-b00670885137)
 
 
-Anywhere, whenever you need to make a purchase, you need 2 elements: `Product` to buy and `Purchase Event`
+Anywhere, whenever you need to make a purchase, you need `Product` wanna purchase
 
 Ex in menu scene we had button remove ad.
 
 In MenuController you declare something like this:
 
 ```csharp
-[SerializeField] private ScriptableEventIAPProduct purchaseEvent;
 [SerializeField] private IAPDataVariable productRemoveAd;
-
 ...
 
 public void RemoveAd()
@@ -93,7 +91,7 @@ public void RemoveAd()
   productRemoveAd
     .OnPurchaseCompleted(() => Debug.Log("[RemoveAd] OnPurchaseCompleted  Callback"))
     .OnPurchaseFailed(() => Debug.Log("[RemoveAd] OnPurchaseFailed Callback"))
-    .Purchase(purchaseEvent);
+    .Purchase();
 }
 
 ```
@@ -104,14 +102,12 @@ Note: The user interface update operations after a successful purchase should be
 To check if the user owns the item you can do the following
 
 ```csharp
-[SerializeField] private ScriptableEventIAPFuncProduct productOnwershipCheckEvent;
 [SerializeField] private IAPDataVariable productRemoveAd;
-
 ...
 
 public bool IsPurchaseRemoveAds()
 {
-   return removeAdVariable.IsPurchased(productOnwershipCheckEvent);
+   return removeAdVariable.IsPurchased();
 }
 
 ```
