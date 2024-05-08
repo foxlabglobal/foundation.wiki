@@ -4,8 +4,6 @@ Enable IAP module via menu `Tools` > `Pancake` > `Wizard` (shortcut Shift + W)
 
 Select menu `InAppPurchase` in left side menu
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/152f2800-06eb-4726-b7c4-280641209914)
-
 After Install In-App-Purchase Package
 
 You must create `IAPSettings` via button Create IAP Setting. Default IAPSettings was create at path `Assets/_Root/Resources`
