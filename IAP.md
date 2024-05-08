@@ -11,10 +11,7 @@ You must create `IAPSettings` via button Create IAP Setting. Default IAPSettings
 
 ## Settings
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/631046f1-3dc9-4240-978c-01673a907936)
-
-![Screenshot_1](https://github.com/pancake-llc/heart/assets/44673303/f8ca07b5-3d9e-446f-b3ae-b9b225b76254)
-
+![image](https://github.com/pancake-llc/foundation/assets/44673303/7cb6aa21-3ed7-45ce-b1d8-9c766d55e0b3)
 
 1. Skus Data : List of product id
     - Id : product id for current platform.
