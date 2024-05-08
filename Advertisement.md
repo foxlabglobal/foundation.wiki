@@ -1,7 +1,5 @@
 Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertisement`
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/f0253de3-f7f8-46c1-93bd-a705f41f9a4f)
-
 
 # Settings
 
