@@ -5,8 +5,8 @@ Enable Advertising module via menu `Tools` > `Pancake` > `Wizard` > `Advertiseme
 
 # Settings
 
+![image](https://github.com/pancake-llc/foundation/assets/44673303/7f5d1cce-a31e-459a-b628-0fe19da6e982)
 
-![image](https://github.com/pancake-llc/foundation/assets/44673303/892ed846-ab42-4f9b-a10a-a64ebf5c0039)
 
 ### _BASIC_
 
