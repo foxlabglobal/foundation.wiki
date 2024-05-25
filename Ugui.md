@@ -48,9 +48,87 @@ You can create empty UIButton via menu `Right Click` > `Pancake` > `UIButton`
 
 Similar to Unity's Button because UIButton inherits from Unity's Button
 
-### Popup
+### Navigator
 
-... update soon
+1. Basic structure
+
+
+It consists of a UIView and a UIContainer to place the corresponding UIViews.
+UIView and UIContainer are composed of Sheet, Page, Modal, and SheetContainer, PageContainer, and ModalContainer, respectively.
+Each UIView must be placed as a child object of the appropriate UIContainer.
+In addition, game objects corresponding to each UIView must add objects that inherit UIView appropriate for their purpose as components.
+
+
+     1-1. Features of Sheet
+
+     1) History is not managed
+     2) History management of lower level UIViews
+     3) Only one container is activated at a time
+     4) Placed in the scene in advance
+    
+
+     1-2. Features of Page
+
+     1) History is managed
+     2) Only one container is activated at a time
+     3) Placed in the scene in advance
+    
+
+     1-3. Features of Modal
+
+     1) History is managed
+     2) Can be activated by overlapping at once on a container basis.
+     3) Instead of placing it in the scene in advance, register the prefab in the inspector in ModalContainer and use it.
+
+
+
+2. Main API
+
+
+> Find the closest container to the specified Transform
+
+UIContainer<T>.cs
+     Of(Transform transform, bool isCached)
+
+
+> Find Container by name
+
+UIContainer<T>.cs
+     Find(string containerName)
+
+
+> Switch to specified sheet
+
+SheetContainer.cs
+     public async UniTask NextAsync<T>() where T : Sheet
+
+
+> Switch to the specified page
+
+PageContainer.cs
+     public async UniTask<T> NextAsync<T>() where T : Page
+    
+> Switch to previous page
+
+PageContainer.cs
+     public async UniTask PrevAsync<T>() where T : Page
+
+
+> Activate the specified Modal
+
+ModalContainer.cs
+     public async UniTask<T> NextAsync<T>() where T : Modal
+    
+> End current modal
+
+ModalContainer.cs
+     public async UniTask PrevAsync<T>() where T : Modal
+
+
+> Exit the top UIView and switch to the previous UIView
+
+UIContainer.cs
+     public static async UniTask BackAsync()
 
 ### RecyclerView
 
