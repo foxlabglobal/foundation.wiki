@@ -49,8 +49,12 @@ public class IAPRemoveAdPurchaseSuccess : IAPPurchaseSuccess
     public override void Raise()
     {
         // todo something
-        //ex: Data.UserData.IsRemoveAd = true;
-        Debug.Log("Remove Ad Completed!");
+        // Make sure they are only executed once
+        if (Data.UserData.IsRemoveAd)
+        {
+          Data.UserData.IsRemoveAd = true;
+          Debug.Log("Remove Ad Completed!");
+        }
     }
 }
 ```
@@ -121,7 +125,7 @@ Restore Purchase is a mandatory feature on iOS to be able to be released to the 
 
 On Android when you successfully purchased RemoveAds. Then you uninstall your game and reinstall it. If you click buy remove ads again, google play system will report that you already own this item and can't buy it again, now the user has removed ads but the game still displays ads (incorrect). We will need to handle restore purchase of the user's purchased items so that the user avoids this situation.
 
-On Android restore purchase will be called automatically when you reinstall the game via method `ConfirmPendingPurchase` call in `OnInitialized`. On ios you will need to create a restore purchase button for the user to click
+On Android restore purchase will be called automatically when you reinstall the game through checking if there is an receipt and whether it is valid in `OnInitialized`. On ios you will need to create a restore purchase button for the user to click
 
 When the restore is successful, it will automatically call the successful purchase callback of each item for further processing for the user
 
