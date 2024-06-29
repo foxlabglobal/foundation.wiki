@@ -72,7 +72,7 @@ Advertising.ChangeNetwork("admob");
 ## Chain method
 
 ```csharp
-      Advertising.banner.Show()
+      Advertising.Banner.Show()
             .OnDisplayed(() => { Debug.Log("[ADVERTISING]: banner displayed"); })
             .OnClosed(() => { Debug.Log("[ADVERTISING]: banner closed"); })
             .OnLoaded(() => { Debug.Log("[ADVERTISING]: banner loaded"); })
