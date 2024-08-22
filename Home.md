@@ -1,8 +1,10 @@
 # Environment
 
-- unity 2022.3+
+- unity 6 LTS
 - scriptingBackend : IL2CPP
 - apiCompatibilityLevel : .NET Standard 2.1
+
+# _**UPDATE COMING SOON**_
 
 # Table of Contents
 - [Board](https://miro.com/app/board/uXjVMR9Km3g=/)
