@@ -8,7 +8,7 @@ Backup and Restore data save in Cloud of UnityGameService (UGS)
 
 After installation it will look like this
 
-![image](https://github.com/pancake-llc/foundation/assets/44673303/894d0088-a47c-4496-a7c6-302cc505e8e8)
+![image](https://github.com/user-attachments/assets/f1015677-c289-4bc6-8f96-3f42e2ce647d)
 
 2, Then you need to install GPGS (Google Play Game Service) if the platform is Android, Install Apple Sign-In if the platform is iOS
 
