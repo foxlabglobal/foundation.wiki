@@ -1,0 +1,1 @@
+- Contains some methods implement for use XOR cipher
