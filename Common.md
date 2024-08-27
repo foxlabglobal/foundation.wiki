@@ -3,6 +3,7 @@
 - [C.Collection](https://github.com/pancake-llc/heart/wiki/C.Collection)
 - [C.Color](https://github.com/pancake-llc/heart/wiki/C.Color)
 - [C.Convert](https://github.com/pancake-llc/heart/wiki/C.Convert)
+- [C.Encrypt](https://github.com/pancake-llc/heart/wiki/C.Encrypt)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
 - [Bag](https://github.com/pancake-llc/heart/wiki/Bag)
