@@ -2,7 +2,7 @@
 
 Struct helper reference to `GlobalComponent`. It provides the following support methods
 
-- `GetAppFirstOpenTimestamp` : Returns `DateTime` of first open app
+- `DeltaTime` : Get deltatime or unscaleDeltaTime based on the passed parameters `ETimeMode`
 - `AddListener` : Insert action in specified `UpdateMode`, `UpdateMode` is an enum that includes : 
   - Update
   - FixedUpdate
@@ -31,38 +31,79 @@ Example: remove method `CalculatePower` inside `Update` if it exists
 - `ToMainThread` : Converts the specified action to one that runs on the main thread. The converted action will be invoked upon the next Unity Update event.
 - `RunOnMainThread` : Schedules the specifies action to be run on the main thread (game thread). The action will be invoked upon the next Unity Update event.
 
-
-### Delay
                          
 - `Delay` : delay call action, you can insert onUpdate during delay
-
-Example: call `MoveRight` method after 2 second
 ```csharp
-     App.Delay(2, MoveRight);
+     App.Delay(2, MoveRight); // Method MoveRight called after 2 seconds
 ``` 
+
 - `CancelDelay` : cancel delay process if it still incompleted
-Example: call `MoveRight` method after 2 second
 ```csharp
      var handle = App.Delay(2, MoveRight);
      
-     App.CancelDelay(handle);
+     App.CancelDelay(handle); // Cancel delay
 ``` 
 
-- `PauseDelay` : pause delay process
-Example: call `MoveRight` method after 2 second
+- `PauseDelay` : Pause delay process
+```csharp
+     var handle = App.Delay(2, MoveRight);
+     
+     App.PauseDelay(handle); // Pause delay
+``` 
+
+- `ResumeDelay` : Resume pause delay process
+
 ```csharp
      var handle = App.Delay(2, MoveRight);
      
      App.PauseDelay(handle);
-``` 
-
-- `ResumeDelay` : resume pause delay process
-Example: call `MoveRight` method after 2 second
-```csharp
-     var handle = App.Delay(2, MoveRight);
-     
-     App.PauseDelay(handle);
-     App.ResumeDelay(handle);
+     App.ResumeDelay(handle); // Resume delay
 ``` 
 
 If you want to pause all , cancel all or resume full delay you can use `CancelAllDelay`, `PauseAllDelay`, `ResumeAllDelay`
+
+- `StopAndClean(ref AsyncProcessHandle handle)` : Stop coroutine and assign null for handle
+```csharp
+private AsyncProcessHandle _handle;
+
+...
+
+private IEnumerator IeAim()
+{
+   // TODO
+}
+
+...
+
+_handle = App.StartCoroutine(IeAim());
+
+...
+
+App.StopAndClean(ref _handle); // this is it
+```
+
+- `StopAndReassign` : Stop coroutine and assign a new routine for handle
+
+```csharp
+private IEnumerator IeShoot()
+{
+   // TODO
+}
+
+App.StopAndClean(ref _handle, IeShoot);
+...
+
+- `StopAndClean(ref DelayHandle handle)` : Stop Delay and assign null for handle
+
+```csharp
+private DelayHandle _handle;
+
+...
+
+_handle = App.Delay(1f, ()=>{});
+
+...
+
+App.StopAndClean(ref _handle); // This is it
+
+```
