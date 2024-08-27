@@ -1,6 +1,6 @@
 ### What
 
-Backup and Restore dữ liệu lưu trữ trên Cloud Của UnityGameService (UGS)
+Backup and Restore data save in Cloud of UnityGameService (UGS)
 
 ### Setup
 
