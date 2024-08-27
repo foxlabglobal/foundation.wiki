@@ -12,7 +12,7 @@ CheckConnection return states include:
 
 
 ```csharp
-using Pancake;
+using Pancake.Common;
 
 C.Network.CheckConnection(OnCompleted);
 
