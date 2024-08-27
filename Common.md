@@ -6,6 +6,7 @@
 - [C.Enum](https://github.com/pancake-llc/heart/wiki/C.Enum)
 - [C.LayerMask](https://github.com/pancake-llc/heart/wiki/C.LayerMask)
 - [C.Network](https://github.com/pancake-llc/heart/wiki/C.Network)
+- [C.Text](https://github.com/pancake-llc/heart/wiki/C.Text)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
 - [Bag](https://github.com/pancake-llc/heart/wiki/Bag)
