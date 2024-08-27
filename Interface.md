@@ -20,5 +20,8 @@ For components that do not deploy ILoadComponent, when clicking the button it do
 
 ![image](https://github.com/user-attachments/assets/1c2878f0-3149-42f7-8355-58345fb72861)
 
+- `IVisitable`
+
+- `IVisitor`
 
 
