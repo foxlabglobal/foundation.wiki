@@ -10,3 +10,4 @@
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
 - [Bag](https://github.com/pancake-llc/heart/wiki/Bag)
+- [Interface](https://github.com/pancake-llc/heart/wiki/Interface)
