@@ -1,5 +1,5 @@
-- `SetColor` : add tag `<color=#...>` and `</color>` for text to change text color
-- `SetSize` : add tag `<size=...>` and `</size>` for text to change text size
-- `ToBold` : add tag `<b>` and `</b>` for text to make bold text
-- `ToItalic` : add tag `<i>` and `</i>` for text to make italic text
+- `SetColor` : add tag `<color=#...>` and `</color>` to change text color
+- `SetSize` : add tag `<size=...>` and `</size>` to change text size
+- `ToBold` : add tag `<b>` and `</b>` to make bold text
+- `ToItalic` : add tag `<i>` and `</i>` to make italic text
 - `ToWhiteBold` : same `ToBold` + `SetColor` White for text
