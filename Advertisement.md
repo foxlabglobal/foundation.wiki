@@ -30,7 +30,7 @@ When completed you click button `AddAdmobSymbol` to activation affect of admob p
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/fc6437f3-41c2-4d5a-b65f-10d574c5320f)
 
-![image](https://github.com/pancake-llc/foundation/assets/44673303/ebe8e1de-3ffb-429c-93cb-22db86a1edf9)
+![image](https://github.com/user-attachments/assets/e54281c1-d2b7-420a-926e-80760229df07)
 
 
 ### _APPLOVIN_
