@@ -29,4 +29,9 @@ private void Start()
 private void Update() { _mediator.Update(App.DeltaTime(ETimeMode.Normal)); }
 ```
 
+![image](https://github.com/user-attachments/assets/47365a42-13b1-4c98-ba31-d2f1f3bf199b)
+
 ![image](https://github.com/user-attachments/assets/06034eba-2490-43e4-97c4-f7768ed1c4cf)
+
+- BaseStat : Contains basic stat information, you can create via menu `Create` > `Pancake` > `Misc` > `Base Stat`
+
