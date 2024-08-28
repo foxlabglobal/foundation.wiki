@@ -90,7 +90,7 @@ public class Enemy: MonoBehaviour, IPoolCallbackReceiver
 
 #### Generic Pool
 
-You can create generic class pool via `ObjectPool<>`
+You can create generic class pool via using `ObjectPool<>`
 
 ```csharp
 public class PooledObject
