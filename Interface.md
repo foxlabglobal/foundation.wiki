@@ -20,8 +20,34 @@ For components that do not deploy ILoadComponent, when clicking the button it do
 
 ![image](https://github.com/user-attachments/assets/1c2878f0-3149-42f7-8355-58345fb72861)
 
-- `IVisitable`
+- `IVisitable` : Provide an `Accept` method with a visitor parameter
 
-- `IVisitor`
+```csharp
+public abstract class Entity : MonoBehaviour, IVisitable 
+{
+    public void Accept(IVisitor visitor) => visitor.Visit(this);
+}
+```
+
+
+- `IVisitor` : Provide an `Visit` method with a visitable parameter
+```csharp
+public class Item : MonoBehaviour, IVisitor
+{
+    public void Visit<T>(T visitable) where T : Component, IVisitable
+    {
+        if (visitable is Entity entity)
+        {
+            // todo take item
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        other.TryGetComponent<IVisitable>(out var visitable);
+        visitable?.Accept(this);
+    }
+}
+```
 
 
