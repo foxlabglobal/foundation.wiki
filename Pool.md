@@ -32,24 +32,9 @@ var instance = prefab.Request();
 instance.Return(); // return instance into pool
 ```
 
-
-#### How clear pool
-
-You can clear pool via extension method Clear
-
-```csharp
-using Pancake;
-
-[SerializeField] private GameObject prefab;
-
-// If destroy active is true then even active instances will be destroyed
-prefab.Clear(destroyActive: true);
-
-```
-
 #### Prewarm pool
 
-You can prewarm pool with `Populate` method
+You can prewarm pool with `Prewarm` method
 
 ```cs
 using Pancake.Pools;
@@ -102,5 +87,42 @@ public class Enemy: MonoBehaviour, IPoolCallbackReceiver
 }
 ```
 
+#### Generic Pool
+
+```csharp
+using Pancake.Pools;
+
+public class PooledObject
+{
+}
+
+public sealed class CustomObjectPool : ObjectPoolBase<PooledObject>
+{
+    protected override PooledObject CreateInstance() { return new PooledObject(); }
+
+    protected override void OnDestroy(PooledObject instance)
+    {
+        // Add actions when the object is destroyed in Clear or Dispose
+    }
+
+    protected override void OnRequest(PooledObject instance)
+    {
+        // Add actions when requested
+    }
+
+    protected override void OnReturn(PooledObject instance)
+    {
+        // Add actions when returned
+    }
+}
+```
+
+```csharp
+private void Start()
+{
+   var pool = new CustomObjectPool();
+   var pooledObject = pool.Request();
+}
+```
 
 
