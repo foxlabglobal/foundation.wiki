@@ -54,7 +54,7 @@ Similar to Unity's Button because UIButton inherits from Unity's Button
 
 
 It consists of a UIView and a UIContainer to place the corresponding UIViews.
-UIView and UIContainer are composed of Sheet, Page, Modal, and SheetContainer, PageContainer, and ModalContainer, respectively.
+UIView and UIContainer are composed of Sheet, Page, Popup, and SheetContainer, PageContainer, and PopupContainer, respectively.
 Each UIView must be placed as a child object of the appropriate UIContainer.
 In addition, game objects corresponding to each UIView must add objects that inherit UIView appropriate for their purpose as components.
 
@@ -81,54 +81,32 @@ In addition, game objects corresponding to each UIView must add objects that inh
      3) Instead of placing it in the scene in advance, register the prefab in the inspector in ModalContainer and use it.
 
 
+```csharp
+public sealed class SettingPopup : Popup<SettingView>{}
 
-2. Main API
+public sealed class SettingView : View
+{
+   protected override UniTask Initialize()
+   {
+       // todo
+       return UniTask.CompletedTask;
+   }
+}
 
+```
 
-> Find the closest container to the specified Transform
+You can create this via template by button `Create Type` 
 
-UIContainer<T>.cs
-     Of(Transform transform, bool isCached)
-
-
-> Find Container by name
-
-UIContainer<T>.cs
-     Find(string containerName)
-
-
-> Switch to specified sheet
-
-SheetContainer.cs
-     public async UniTask NextAsync<T>() where T : Sheet
+![image](https://github.com/user-attachments/assets/5a1d42f7-c9e6-4e75-8dc6-46736b058a3e)
 
 
-> Switch to the specified page
+- You can use AssetLoader to get the prefab of page, sheet or popup. There are 3 types of asset loaders:
 
-PageContainer.cs
-     public async UniTask<T> NextAsync<T>() where T : Page
-    
-> Switch to previous page
+   + Resources : Need place prefab into Resources folder
+   + Preloaded : Need drag prefab into list preload object of preload asset 
+   + Addressables : Need mark prefab as addressable (recommend)
 
-PageContainer.cs
-     public async UniTask PrevAsync<T>() where T : Page
-
-
-> Activate the specified Modal
-
-ModalContainer.cs
-     public async UniTask<T> NextAsync<T>() where T : Modal
-    
-> End current modal
-
-ModalContainer.cs
-     public async UniTask PrevAsync<T>() where T : Modal
-
-
-> Exit the top UIView and switch to the previous UIView
-
-UIContainer.cs
-     public static async UniTask BackAsync()
+you can create asset loader via menu `Create` > `Pancake` > `AssetLoader`
 
 ### RecyclerView
 
