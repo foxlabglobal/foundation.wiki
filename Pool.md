@@ -52,18 +52,18 @@ prefab.Clear(destroyActive: true);
 You can prewarm pool with `Populate` method
 
 ```cs
-using Pancake;
+using Pancake.Pools;
 using UnityEngine;
 
 public sealed class AudioManager : MonoBehaviour
 {
-        [SerializeField] private GameObject prefab;
-        [SerializeField] private int prewarmSize = 10;
+    [SerializeField] private GameObject prefab;
+    [SerializeField] private int prewarmSize = 10;
 	
-	private void Awake()
-	{
-		prefab.Populate(prewarmSize);
-	}
+    private void Awake()
+    {
+        prefab.Prewarm(prewarmSize);
+    }
 }
 ```
 
