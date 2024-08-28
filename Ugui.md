@@ -110,7 +110,44 @@ you can create asset loader via menu `Create` > `Pancake` > `AssetLoader`
 
 ### RecyclerView
 
-... update soon
+```csharp
+public sealed class CountryElementCellModel : CellModel{}
+
+public class CountryElementCell : Cell<CountryElementCellModel>
+{
+  protected override void SetModel(CountryElementCellModel model){}
+}
+
+public class Demo : MonoBehaviour, IRecyclerViewCellProvider, IRecyclerViewDataProvider
+{
+   private RecyclerView _recyclerView;
+   private readonly List<CountryElementCellModel> _datas = new();
+
+   private RecyclerView RecyclerView
+   {
+      get
+       {
+            if (_recyclerView == null)
+            {
+                    _recyclerView = countryPopup.GetComponentInChildren<RecyclerView>();
+                    _recyclerView.DataCount = 0;
+                    _recyclerView.CellProvider = this;
+                    _recyclerView.DataProvider = this;
+             }
+
+             return _recyclerView;
+         }
+    }
+
+    private void Start()
+    {
+      // init data
+      RecyclerView.DataCount = _datas.Count;
+      RecyclerView.RefreshData();
+    }
+}
+
+```
 
 
 
