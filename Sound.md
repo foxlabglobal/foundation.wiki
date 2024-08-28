@@ -34,5 +34,16 @@ You can also use `Ctrl + D` to duplicate an existing audio data but this time it
 
 - Now we can select `AudioData` through Inspector, If you don't see `AudioData` in the drop-down window, it means that `AudioData` has not been added to `AudioAsset`, you can add it using the `AddToAudioAsset` button in that `AudioData` or the `LoadAll` button to add all available `AudioData` in `AudioAsset`
 
+![image](https://github.com/user-attachments/assets/d785ad29-451a-4ddb-a57a-324ed8ec3bb3)
+
+```csharp
+bgm.Play();
+bgm.Play().QuietOthers(0.5f, 0.2f, 1f);
+bgm.Stop();
+bgm.Pause();
+bgm.Resume();
 
 
+AudioStatic.StopAll();
+AudioStatic.StopAllByType(EAudioType.Sfx);
+```
