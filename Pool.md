@@ -87,7 +87,45 @@ public class Enemy: MonoBehaviour, IPoolCallbackReceiver
 }
 ```
 
+
 #### Generic Pool
+
+You can create generic class pool via `ObjectPool<>`
+
+```csharp
+public class PooledObject
+{
+}
+
+private void Start()
+{
+    var pool = new ObjectPool<PooledObject>(createFunc: () => new PooledObject(), // provide object creation using a Func<T>
+        onRequest: instance => { }, // actions on Request (optional)
+        onReturn: instance => { }, // actions on Return  (optional)
+        onDestroy: instance => { } // actions when the pool is destroyed (optional)
+    );
+
+    // Pre-warm the pool with objects
+    pool.Prewarm(10);
+
+    // Use Request() to retrieve an object, and Return() to return it to the pool
+    var instance = pool.Request();
+    pool.Return(instance);
+
+    // Get the number of objects in the pool
+    var count = pool.Count;
+
+    // Clear all objects in the pool
+    pool.Clear();
+
+    // Dispose of the pool with Dispose()
+    pool.Dispose();
+}
+```
+
+#### Custom Pool
+
+You can custom pool by inherit from class `ObjectPoolBase`
 
 ```csharp
 using Pancake.Pools;
