@@ -145,6 +145,15 @@ public class Demo : MonoBehaviour, IRecyclerViewCellProvider, IRecyclerViewDataP
       RecyclerView.DataCount = _datas.Count;
       RecyclerView.RefreshData();
     }
+   
+     public GameObject GetCell(int dataIndex) 
+     {  
+        // todo return cell
+     }
+
+     public void ReleaseCell(GameObject cell) { cell.Return(); }
+
+     public void SetupCell(int dataIndex, GameObject cell) { cell.GetComponent<ICell>().Setup(_datas[dataIndex]); }
 }
 
 ```
