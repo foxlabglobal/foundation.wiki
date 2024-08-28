@@ -77,8 +77,7 @@ public class IAPRemoveAdPurchaseFaild : IAPPurchaseFaild
 
 You need place IAPManager in persistance scene. Like this
 
-![image](https://github.com/pancake-llc/foundation/assets/44673303/7dd1c888-a2db-4944-9eaf-b00670885137)
-
+![image](https://github.com/user-attachments/assets/fb53513a-9cfb-4e34-aacb-82921afb807a)
 
 Anywhere, whenever you need to make a purchase, you need `Product` wanna purchase
 
