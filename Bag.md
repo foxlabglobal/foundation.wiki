@@ -55,3 +55,18 @@ bag.Pop(); // take random item form bag and remove it
    + Min : Select the smallest value in the rolls
    + Max : Select the largest value in the rolls
    + Sum : The final value will be equal to the sum of the values ​​of all the rolls.
+
+- Graph showing the probability of selection when using None
+![image](https://github.com/user-attachments/assets/3ee454ce-d65a-494a-aab1-fdf36cfd4a41)
+
+- Graph showing the probability of selection when using Min
+
+![image](https://github.com/user-attachments/assets/c92fbaf1-be43-4b55-8dbf-248004ff0247)
+
+- Graph showing the probability of selection when using Max
+
+![image](https://github.com/user-attachments/assets/b59e80f9-e2ce-4e9d-9061-050d893a099e)
+
+- Graph showing the probability of selection when using Sum
+
+![image](https://github.com/user-attachments/assets/851a4e90-4981-4202-bc84-4b3fdec82227)
