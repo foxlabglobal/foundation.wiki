@@ -57,6 +57,7 @@ bag.Pop(); // take random item form bag and remove it
    + Sum : The final value will be equal to the sum of the values ​​of all the rolls.
 
 - Graph showing the probability of selection when using None
+
 ![image](https://github.com/user-attachments/assets/3ee454ce-d65a-494a-aab1-fdf36cfd4a41)
 
 - Graph showing the probability of selection when using Min
