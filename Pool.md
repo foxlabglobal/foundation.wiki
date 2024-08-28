@@ -67,10 +67,6 @@ public sealed class AudioManager : MonoBehaviour
 }
 ```
 
-You can also using `PoolInstaller` component to prewarm any Object in scene or prefab with size specify
-
-![image](https://github.com/pancake-llc/foundation/assets/44673303/31534d08-58de-4daf-ad35-15d163b8044c)
-
 
 #### Use callbacks
 
@@ -79,13 +75,13 @@ When using the pool, we have two callbacks: callback when an object is removed f
 - `OnRequest` : callback when an object is take out the pool
 - `OnReturn` : callback when an object is put back the pool
 
-To implement these two callbacks we need to implement the `IPoolable` interface
+To implement these two callbacks we need to implement the `IPoolCallbackReceiver` interface
 
 ```csharp
-using Pancake;
+using Pancake.Pools;
 using UnityEngine;
 
-public class Enemy: MonoBehaviour, IPoolable
+public class Enemy: MonoBehaviour, IPoolCallbackReceiver
 {
 	[SerializeField] private float maxHP = 100f;
 	
