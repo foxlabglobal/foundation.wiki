@@ -1,3 +1,5 @@
+### Bag
+
 Provide get item in array with weighted probability.
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/bf4de2cf-d60b-476d-9131-e915c74cd876)
@@ -71,3 +73,28 @@ bag.Pop(); // take random item form bag and remove it
 - Graph showing the probability of selection when using Sum
 
 ![image](https://github.com/user-attachments/assets/851a4e90-4981-4202-bc84-4b3fdec82227)
+
+### Random Float
+
+```csharp
+    public RandomFloat rand;
+
+    private void Start()
+    {
+        float value = rand.Value();
+    }
+```
+![image](https://github.com/user-attachments/assets/9b65498a-5e67-4468-ad63-c9b73d5db419)
+
+### Random Int
+
+```csharp
+    public RandomInt rand;
+
+    private void Start()
+    {
+        int value = rand.Value();
+    }
+```
+
+![image](https://github.com/user-attachments/assets/fb37c9bd-967a-4750-aa8a-3a7e624a7d30)
