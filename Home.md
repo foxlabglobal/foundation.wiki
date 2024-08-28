@@ -16,7 +16,6 @@
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [Event-Sytem](https://github.com/pancake-llc/foundation/wiki/Event-System)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
-- [Game-Service](https://github.com/pancake-llc/foundation/wiki/game-service)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
 - [Level System](https://github.com/pancake-llc/foundation/wiki/level-system)
 - [Linq](https://github.com/pancake-llc/foundation/wiki/linq)
