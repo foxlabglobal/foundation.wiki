@@ -30,7 +30,7 @@
 - [Tag](https://github.com/pancake-llc/foundation/wiki/tag)
 - [Tween](https://github.com/AnnulusGames/LitMotion)
 - [Ugui](https://github.com/pancake-llc/foundation/wiki/ugui)
-- [UniTask](https://github.com/pancake-llc/foundation/wiki/unitask)
+- [UniTask](https://github.com/Cysharp/UniTask)
 - [Know Issue](https://github.com/pancake-llc/foundation/wiki/Know-Problem#non-secure-network-connections-disabled-in-player-settings)
 
 
