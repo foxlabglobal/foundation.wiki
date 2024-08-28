@@ -31,6 +31,7 @@
 - [Tween](https://github.com/AnnulusGames/LitMotion)
 - [Ugui](https://github.com/pancake-llc/foundation/wiki/ugui)
 - [UniTask](https://github.com/Cysharp/UniTask)
+- [Stat Modifier](https://github.com/pancake-llc/foundation/wiki/Stat-Modifier)
 - [Know Issue](https://github.com/pancake-llc/foundation/wiki/Know-Problem#non-secure-network-connections-disabled-in-player-settings)
 
 
