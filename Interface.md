@@ -68,6 +68,6 @@ Represents a mechanism for triggering an event.
 public sealed class FakeEvent : IEventTrigger
 {
     public bool HasBeenTriggered { get; private set; }
-	public void Trigger() => HasBeenTriggered = true;
+    public void Trigger() => HasBeenTriggered = true;
 }
 ```
