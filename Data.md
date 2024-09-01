@@ -218,12 +218,6 @@ Data.SetAdapters(new EnemyBinaryAdapter(1));
 ```
 
 
-
-
-## Changed 
-
-Since version `2.3.2` the serialization has been changed to provide faster performance. Instead of using `Newtonsoft` serialize json, switch to using `Unity.Serialization` serialize binary
-
 ### Quick comparison on EditorMode using TestFramework
 
 Call `Data.Load<>` 10000 times
