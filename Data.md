@@ -105,6 +105,121 @@ Data.Save("all-player", player);
 ```
 
 
+### Versioned data
+
+In case your data class changes over each version such as adding or removing data, you need to create a binary adapter class to implement serialization/deserialization for that class. You can follow the following example for easier visualization.
+
+```csharp
+[Serializable]
+public class Enemy // Old data class
+{
+    public string name;
+    public float damage;
+    public int health;
+}
+
+public class EnemyBinaryAdapter : VersionedBinaryAdapterBase, IBinaryAdapter<Enemy>
+{
+    private const byte CURRENT_ADAPTER_VERSION = 0;
+
+    public EnemyBinaryAdapter(byte adapterVersion)
+        : base(adapterVersion)
+    {
+    }
+
+    public unsafe void Serialize(in BinarySerializationContext<Enemy> context, Enemy value)
+    {
+        var writer = context.Writer;
+        WriteAdapterVersion(writer);
+        writer->AddNBC(value.name);
+        writer->Add(value.damage);
+        writer->Add(value.health);
+    }
+
+    public unsafe Enemy Deserialize(in BinaryDeserializationContext<Enemy> context)
+    {
+        var reader = context.Reader;
+        byte serializedVersion = ReadAdapterVersion(reader);
+
+        if (serializedVersion == CURRENT_ADAPTER_VERSION)
+        {
+            reader->ReadNextNBC(out string name);
+            float damage = reader->ReadNext<float>();
+            int hp = reader->ReadNext<int>();
+            return new Enemy {name = name, damage = damage, health = hp};
+        }
+
+        throw new SerializationVersionException(GetVersionExceptionMessage(serializedVersion));
+    }
+}
+```
+
+In the next version the damage attribute is removed and the description attribute is added.
+
+```csharp
+[Serializable]
+public class Enemy
+{
+    public string name;
+    // public float damage;
+    public int health;
+    public string description;
+}
+
+public class EnemyBinaryAdapter : VersionedBinaryAdapterBase, IBinaryAdapter<Enemy>
+{
+    private const byte CURRENT_ADAPTER_VERSION = 1;
+    private const byte OLD_ADAPTER_VERSION = 0;
+
+    public EnemyBinaryAdapter(byte adapterVersion)
+        : base(adapterVersion)
+    {
+    }
+
+    public unsafe void Serialize(in BinarySerializationContext<Enemy> context, Enemy value)
+    {
+        var writer = context.Writer;
+        WriteAdapterVersion(writer);
+        writer->AddNBC(value.name);
+        writer->Add(value.health);
+        writer->AddNBC(value.description);
+    }
+
+    public unsafe Enemy Deserialize(in BinaryDeserializationContext<Enemy> context)
+    {
+        var reader = context.Reader;
+        byte serializedVersion = ReadAdapterVersion(reader);
+
+        if (serializedVersion == OLD_ADAPTER_VERSION)
+        {
+            reader->ReadNextNBC(out string name);
+            reader->ReadNext<float>(); // skip bytes for: damage 
+            int hp = reader->ReadNext<int>();
+            return new Enemy {name = name, health = hp};
+        }
+
+        if (serializedVersion == CURRENT_ADAPTER_VERSION)
+        {
+            reader->ReadNextNBC(out string name);
+            int hp = reader->ReadNext<int>();
+            reader->ReadNextNBC(out string description);
+            return new Enemy {name = name, health = hp, description = description};
+        }
+
+        throw new SerializationVersionException(GetVersionExceptionMessage(serializedVersion));
+    }
+}
+```
+
+When you deploy a binary adapter you need to register it to the serialize/deserialize process via the command `Data.SetAdapters`
+
+```csharp
+Data.SetAdapters(new EnemyBinaryAdapter(1));
+```
+
+
+
+
 ## Changed 
 
 Since version `2.3.2` the serialization has been changed to provide faster performance. Instead of using `Newtonsoft` serialize json, switch to using `Unity.Serialization` serialize binary
@@ -118,6 +233,7 @@ Call `Data.Load<>` 10000 times
 
 - Use `Unity Serialization Binary`
 ![editormode_new](https://github.com/pancake-llc/foundation/assets/44673303/11570a3c-f6f6-4e67-8205-dee5058f6910)
+
 
 
 ### Below is a performance comparison table
