@@ -110,6 +110,8 @@ Data.Save("all-player", player);
 In case your data class changes over each version such as adding or removing data, you need to create a binary adapter class to implement serialization/deserialization for that class. You can follow the following example for easier visualization.
 
 ```csharp
+using Unity.Collections.LowLevel.Unsafe.NotBurstCompatible;
+
 [Serializable]
 public class Enemy // Old data class
 {
@@ -157,6 +159,8 @@ public class EnemyBinaryAdapter : VersionedBinaryAdapterBase, IBinaryAdapter<Ene
 In the next version the damage attribute is removed and the description attribute is added.
 
 ```csharp
+using Unity.Collections.LowLevel.Unsafe.NotBurstCompatible;
+
 [Serializable]
 public class Enemy
 {
