@@ -28,9 +28,9 @@
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
 - [Spring](https://github.com/pancake-llc/foundation/wiki/spring)
 - [Tag](https://github.com/pancake-llc/foundation/wiki/tag)
-- [Tween](https://github.com/AnnulusGames/LitMotion?tab=readme-ov-file#litmotion)
+- [Tween](https://github.com/AnnulusGames/LitMotion?tab=readme-ov-file#getting-started)
 - [Ugui](https://github.com/pancake-llc/foundation/wiki/ugui)
-- [UniTask](https://github.com/Cysharp/UniTask)
+- [UniTask](https://github.com/Cysharp/UniTask?tab=readme-ov-file#getting-started)
 - [Stat Modifier](https://github.com/pancake-llc/foundation/wiki/Stat-Modifier)
 - [Know Issue](https://github.com/pancake-llc/foundation/wiki/Know-Problem#non-secure-network-connections-disabled-in-player-settings)
 
