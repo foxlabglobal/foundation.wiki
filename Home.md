@@ -28,7 +28,7 @@
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
 - [Spring](https://github.com/pancake-llc/foundation/wiki/spring)
 - [Tag](https://github.com/pancake-llc/foundation/wiki/tag)
-- [Tween](https://github.com/AnnulusGames/LitMotion)
+- [Tween](https://github.com/AnnulusGames/LitMotion?tab=readme-ov-file#litmotion)
 - [Ugui](https://github.com/pancake-llc/foundation/wiki/ugui)
 - [UniTask](https://github.com/Cysharp/UniTask)
 - [Stat Modifier](https://github.com/pancake-llc/foundation/wiki/Stat-Modifier)
