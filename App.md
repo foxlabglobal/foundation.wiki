@@ -91,7 +91,7 @@ private IEnumerator IeShoot()
 }
 
 App.StopAndClean(ref _handle, IeShoot);
-...
+```
 
 - `StopAndClean(ref DelayHandle handle)` : Stop Delay and assign null for handle
 
