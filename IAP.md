@@ -93,7 +93,7 @@ public void RemoveAd()
 {
   productRemoveAd
     .OnPurchaseCompleted(() => Debug.Log("[RemoveAd] OnPurchaseCompleted  Callback"))
-    .OnPurchaseFailed(() => Debug.Log("[RemoveAd] OnPurchaseFailed Callback"))
+    .OnPurchaseFailed(reason => Debug.Log("[RemoveAd] OnPurchaseFailed Callback: " + reason))
     .Purchase();
 }
 
