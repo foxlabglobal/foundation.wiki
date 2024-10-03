@@ -64,10 +64,10 @@ public class IAPRemoveAdPurchaseSuccess : IAPPurchaseSuccess
 [EditorIcon("scriptable_event_listener")]
 public class IAPRemoveAdPurchaseFaild : IAPPurchaseFaild
 {
-    public override void Raise()
+    public override void Raise(string reason)
     {
         // todo something
-        Debug.Log("Remove Ad Faild");
+        Debug.Log("Remove Ad Faild: " + reason);
     }
 }
 ```
