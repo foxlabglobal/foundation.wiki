@@ -8,12 +8,8 @@ Interface/contract for a type that is considered a GameObject source.Such as Com
 Base contract for any interface contract that should be considered a Component
 
 ```mermaid
-flowchart LR
-
-IGameObjectSource --- IComponent --> IGameObjectSource
-IComponent --- IGameObjectSource
-
-linkStyle 0,2 stroke:none
+graph TD;
+    IComponent -->IGameObjectSource;
 ```
 
 
