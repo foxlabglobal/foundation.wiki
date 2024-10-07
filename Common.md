@@ -9,7 +9,7 @@
 - [C.Text](https://github.com/pancake-llc/heart/wiki/C.Text)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
-- [Bag](https://github.com/pancake-llc/heart/wiki/Bag)
+- [Random](https://github.com/pancake-llc/heart/wiki/Random)
 - [Interface](https://github.com/pancake-llc/heart/wiki/Interface)
 - [UnityEvent](https://github.com/pancake-llc/heart/wiki/UnityEvent)
 - [Interface Helper](https://github.com/pancake-llc/heart/wiki/Interface-Helper)
