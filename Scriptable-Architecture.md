@@ -1,3 +1,8 @@
+# _**NOTES**_
+
+**_Version 3+ dont using fully scriptable achirtecture. You can still see the shadow of the scriptable event or scriptable const is still retained_**
+
+
 ## What
 Scriptable Objects are an immensely powerful yet often underutilized feature of Unity. Learn how to get the most out of this versatile data structure and build more extensible systems and data patterns. In this talk, Schell Games shares specific examples of how they have used the Scriptable Object for everything from a hierarchical state machine, to an event system, to a method of cross scene communication.
 
