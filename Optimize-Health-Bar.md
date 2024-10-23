@@ -15,9 +15,11 @@ It will draw the entire health bar with just 1 draw call
 
 2. Create a GameObject in the newly created canvas then add component **UIHeathBarManager**
 
-![image](https://github.com/user-attachments/assets/40b4359e-6a9e-4623-b7f7-cdae9dcb6b59)
+![image](https://github.com/user-attachments/assets/fbc13847-203a-4aa1-b665-c4c77beb0d9c)
 
-
+- Camera : Camera render canvas contains healthBars
 - Height : Adjust the height of the health bar
 - Border : Adjust the thickness of the border surrounding the health bar
 - Background : Adjust the background color of the health bar
+
+
