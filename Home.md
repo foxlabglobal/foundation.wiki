@@ -22,6 +22,7 @@
 - [Localization](https://github.com/pancake-llc/foundation/wiki/localization)
 - [Scene Flow](https://github.com/pancake-llc/foundation/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/foundation/wiki/notification)
+- [Optimize HealthBar](https://github.com/pancake-llc/foundation/wiki/healthbar)
 - [Pool](https://github.com/pancake-llc/foundation/wiki/pool)
 - [Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
 - [Weaknesses of Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/weaknesses-scriptable-architecture)
