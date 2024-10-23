@@ -39,13 +39,13 @@ Note that you need to set the pivot of the **UIHeathBarManager ** to the origin 
 4, Setup the value for the health bar by calling the **Initialize** function of **HealthBar**
 
 ```csharp
-public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action onDeadEvent)
+    public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action onDeadEvent)
 ```
 
 
 ```csharp
 
-[SerializeField] private HealthBar healthBar;
+    [SerializeField] private HealthBar healthBar;
 
     private void Start()
     {
@@ -67,4 +67,11 @@ public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action 
         // TODO
     }
 
+```
+
+
+5, Use the `TakeDamage` function directly to change the value of the health bar or use `TakeDamage` through `DamageHelper` to change the value using the `Strategy` pattern
+
+```cs
+healthBar.TakeDamage(10);
 ```
