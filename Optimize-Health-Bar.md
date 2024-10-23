@@ -37,3 +37,37 @@ Note that you need to set the pivot of the **UIHeathBarManager ** to the origin 
 - Offset : Adjust the position offset
 
 4, Setup the value for the health bar by calling the **Initialize** function of **HealthBar**
+
+```csharp
+public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action onDeadEvent)
+```
+
+
+```csharp
+
+[SerializedField] private HealthBar heathbar;
+
+
+private void Start
+{
+  heathbar.Initialize(100, OnHPChangedValue, OnDeath);
+
+  healthbar.Hp = Random.Range(0, 100);
+}
+
+
+/// <summary>
+/// The second parameter indicates whether the blood volume is increased when true and decreased when false.
+/// </summary>
+private void OnHPChangedValue(float currentHp, bool isRecovery)
+{
+  // TODO
+}
+
+
+private void OnDeath()
+{
+  // TODO
+}
+
+```
