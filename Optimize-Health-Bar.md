@@ -45,29 +45,26 @@ public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action 
 
 ```csharp
 
-[SerializeField] private HealthBar heathbar;
+[SerializeField] private HealthBar healthBar;
+
+    private void Start()
+    {
+        healthBar.Initialize(100, OnHPChangedValue, OnDeath);
+    }
 
 
-private void Start()
-{
-  heathbar.Initialize(100, OnHPChangedValue, OnDeath);
-
-  healthbar.Hp = Random.Range(0, 100);
-}
-
-
-/// <summary>
-/// The second parameter indicates whether the blood volume is increased when true and decreased when false.
-/// </summary>
-private void OnHPChangedValue(float currentHp, bool isRecovery)
-{
-  // TODO
-}
+    /// <summary>
+    /// The second parameter indicates whether the blood volume is increased when true and decreased when false.
+    /// </summary>
+    private void OnHPChangedValue(float currentHp, bool isRecovery)
+    {
+        // TODO
+    }
 
 
-private void OnDeath()
-{
-  // TODO
-}
+    private void OnDeath()
+    {
+        // TODO
+    }
 
 ```
