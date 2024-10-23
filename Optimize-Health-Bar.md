@@ -45,10 +45,10 @@ public void Initialize(float maxHp, Action<float, bool> onHpChangeEvent, Action 
 
 ```csharp
 
-[SerializedField] private HealthBar heathbar;
+[SerializeField] private HealthBar heathbar;
 
 
-private void Start
+private void Start()
 {
   heathbar.Initialize(100, OnHPChangedValue, OnDeath);
 
