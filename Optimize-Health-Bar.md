@@ -32,7 +32,7 @@ Note that you need to set the pivot of the **UIHeathBarManager ** to the origin 
 ![image](https://github.com/user-attachments/assets/a7df4244-4537-4aa5-9e00-04fb986e40b7)
 
 - Width : Length of the health bar
-- Opacity : Adjust the opacity
+- Opacity : Adjust the opacity, 0 is equivalent to 100% opacity and 1 is equivalent to 0% opacity at this point you will not see the health bar
 - Color : Color of the health bar
 - Offset : Adjust the position offset
 
