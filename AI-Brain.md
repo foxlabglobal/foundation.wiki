@@ -16,17 +16,61 @@ graph TD;
 
 ### AI Action
 
-Là một ScriptableObject biểu diễn một hành động cụ thể cho đối tượng. 
+Is a `ScriptableObject` that represents a specific action for an object.
 
-Mặc định nó sẽ có hai thuộc tính cơ bản :
+By default it will have two basic properties:
 
-+ targetTag : một string constant cho biết tag của đối tượng mà hành động nhắm tới
-+ consideration : một scriptable object có kiểu là Consideration
++ targetTag : a string constant indicating the tag of the object that the action is targeting
 
-Mỗi khi tạo mới một kiểu hành động cụ thể bạn cần kế thừa từ lớp AIAction và triển khai phương thức `Execute`, logic chính xử lý hành vi của hành động được viết ở đây.
++ consideration : a scriptable object of type Consideration
 
-Ngoài Execute ra AIAction có hai phương thức nữa là CalculatePiority dùng để tính toán mức độ ưu tiên dựa vào phép tính của Consideration và một phương thức virtual Initialize dùng để khởi tạo
+Whenever you create a new specific action type, you need to inherit from the `AIAction` class and implement the `Execute` method, the main logic for handling the action's behavior is written here.
 
+In addition to Execute, AIAction has two more methods: 
++ `CalculatePiority` used to calculate the priority based on the calculation of Consideration 
++ `Initialize` a virtual method used to initialize
+
+There are two sample actions provided: `IdleAIAction` and `MoveToTargetAIAction`
+
+```csharp
+    public class MoveToTargetAIAction : AIAction
+    {
+        public override void Initialize(AIContext context)
+        {
+            if (!context.Sensor.tags.Contains(targetTag)) context.Sensor.tags.Add(targetTag);
+        }
+
+        public override void Execute(AIContext context)
+        {
+            var target = context.Sensor.GetClosestTarget(targetTag);
+            if (target == null) return;
+
+            context.Target = target;
+            context.Agent.SetDestination(target.position);
+        }
+    }
+```
+
+### Consideration
+
+As a `ScriptableObject`, it contains operations to determine the priority of the `Action`, the `Action` with the highest priority will be selected to execute.
+
+There are 4 types of pre-made Consideration:
+
++ Constant Consideration: does not calculate anything but only returns the input constant
++ Curve Consideration: the final value varies according to the value represented by AnimationCurve, the input data is determined by AIContext through a key of type `StringConstant`, the value in this AIContext needs to be normalized in the range from 0 to 1
+
+```csharp
+
+float hpPercent = currentHp / MaxHp;
+context.SetData<float>("player_hp", hpPercent);
+
+...
+
+```
+
++ In-Range Consideration: similar to CurveConsideration but it has additional conditions of MaxDistance and MaxAngle
++ Composite Consideration: synthesizes multiple considerarions based on the expression
 
 ### AI Context
 
@@ -35,5 +79,22 @@ Acts as a data communication bridge between `AIAction`, `Consideration` and the 
 We can also access AIBrain's `Agent` and `Sensor` through context.
 
 
+```csharp
+    public class CurveConsideration : Consideration
+    {
+        public AnimationCurve curve;
+        public StringConstant key;
+
+        public override float Evaluate(AIContext context)
+        {
+            var value = context.GetData<float>(key.Value);
+            return curve.Evaluate(value).Clamp01();
+        }
+
+        private void Reset() { curve = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(1f, 0f)); }
+    }
+```
+
+### Sensor 
 
 
