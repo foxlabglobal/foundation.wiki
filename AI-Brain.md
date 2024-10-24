@@ -97,4 +97,25 @@ We can also access AIBrain's `Agent` and `Sensor` through context.
 
 ### Sensor 
 
+There are 2 types of sensors available: `Range Sensor` and `Ray Sensor` (supports both 2D and 3D)
 
+![image](https://github.com/user-attachments/assets/7d2c9525-be45-4a08-9aa0-75c5a1e8967a)
+
+
++ raycastRate : sensor scan frequency
+
+raycastRate = 1 => Raycast after every frame
+
+raycastRate = 2 => Raycast every 2 frames
+
++ layer : determines the layer of the object that the sensor will find
++ detectOnStart : If enabled, the sensor will automatically scan when the object containing the sensor is active.
++ tags : used to filter objects that the sensor scans. Objects with tags not in this list will be removed from the search results.
++ newTagSystem : if true it will use the tag defined via the Tag component (using List<StringConstant> to define the object tag) instead of using unity's legacy tag
+
+![image](https://github.com/user-attachments/assets/4852affe-3e4e-4dcc-9113-2c773c79aa91)
+
++ radius : search radius.
++ stopAfterFirstHit : stop searching if any results are found.
++ source : take this object as the center of the scan area, it is like the eye of the storm
++ detectedEvent : event called every time the scanner finds a result
