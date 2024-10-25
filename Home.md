@@ -23,6 +23,7 @@
 - [Level System](https://github.com/pancake-llc/foundation/wiki/level-system)
 - [Linq](https://github.com/pancake-llc/foundation/wiki/linq)
 - [Localization](https://github.com/pancake-llc/foundation/wiki/localization)
+- [Mulligan Renamer](https://github.com/redbluegames/unity-mulligan-renamer?tab=readme-ov-file#unity---mulligan-renamer)
 - [Scene Flow](https://github.com/pancake-llc/foundation/wiki/scene-flow)
 - [Notification](https://github.com/pancake-llc/foundation/wiki/notification)
 - [Optimize HealthBar](https://github.com/pancake-llc/foundation/wiki/Optimize-Health-Bar)
