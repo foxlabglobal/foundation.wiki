@@ -15,6 +15,7 @@
 - [Benchmark](https://github.com/pancake-llc/foundation/wiki/benchmark)
 - [Build](https://github.com/pancake-llc/foundation/wiki/build)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
+- [Component Names](https://github.com/pancake-llc/foundation/wiki/component-names)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [DI](https://docs.sisus.co/init-args/getting-started/hello-world/)
 - [Event-Sytem](https://github.com/hadashiA/VitalRouter?tab=readme-ov-file#vitalrouter)
