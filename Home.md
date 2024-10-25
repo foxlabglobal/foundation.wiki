@@ -15,6 +15,7 @@
 - [Build](https://github.com/pancake-llc/foundation/wiki/build)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
+- [DI](https://docs.sisus.co/init-args/)
 - [Event-Sytem](https://github.com/hadashiA/VitalRouter)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
