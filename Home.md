@@ -35,6 +35,7 @@
 - [Spring](https://github.com/pancake-llc/foundation/wiki/spring)
 - [Tag](https://github.com/pancake-llc/foundation/wiki/tag)
 - [Tween](https://github.com/AnnulusGames/LitMotion?tab=readme-ov-file#getting-started)
+- [Tab Everything](https://github.com/pancake-llc/foundation/wiki/tab-everything)
 - [Ugui](https://github.com/pancake-llc/foundation/wiki/ugui)
 - [UniTask](https://github.com/Cysharp/UniTask?tab=readme-ov-file#getting-started)
 - [UnityHFSM](https://github.com/Inspiaaa/UnityHFSM?tab=readme-ov-file#why-use-unityhfsm)
