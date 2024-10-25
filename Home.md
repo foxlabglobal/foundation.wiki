@@ -17,7 +17,7 @@
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [DI](https://docs.sisus.co/init-args/getting-started/hello-world/)
-- [Event-Sytem](https://github.com/hadashiA/VitalRouter)
+- [Event-Sytem](https://github.com/hadashiA/VitalRouter?tab=readme-ov-file#vitalrouter)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
 - [Level System](https://github.com/pancake-llc/foundation/wiki/level-system)
