@@ -9,9 +9,12 @@ graph TD;
 
 ### Requirement
 
-- NavMeshAgent
-- Sensor
+- AI Navigation
 
+![image](https://github.com/user-attachments/assets/afe1aa52-40ab-4eeb-b6f9-842b2d4327c6)
+
+
+- Sensor
 
 
 ### AI Action
