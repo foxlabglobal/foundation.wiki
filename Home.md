@@ -11,7 +11,7 @@
 - [Anti Singleton](https://github.com/pancake-llc/foundation/wiki/anti-singleton)
 - [AI Brain](https://github.com/pancake-llc/foundation/wiki/ai-brain)
 - [Backup Restore](https://github.com/pancake-llc/foundation/wiki/backup-restore)
-- [Baking Sheet](https://github.com/cathei/BakingSheet?tab=readme-ov-file#bakingsheet-)
+- [Baking Sheet](https://github.com/cathei/BakingSheet?tab=readme-ov-file#first-step)
 - [Benchmark](https://github.com/pancake-llc/foundation/wiki/benchmark)
 - [Build](https://github.com/pancake-llc/foundation/wiki/build)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
