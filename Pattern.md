@@ -1,9 +1,9 @@
 + Behavioral
-  +  Command
-  + Observer
-  + State
-  + Strategy
-  + Visitor
+  + [Command]()
+  + [Observer]()
+  + [State]()
+  + [Strategy]()
+  + [Visitor]()
 
 + Structural
-  + Decorator
+  + [Decorator]()
