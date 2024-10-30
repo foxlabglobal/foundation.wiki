@@ -7,6 +7,8 @@ Basic message bus for unity,
 
 ### Usages
 
+#### Basic
+
 1, Create message
 
 ```csharp
