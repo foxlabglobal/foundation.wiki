@@ -18,7 +18,7 @@
 - [Component Names](https://github.com/pancake-llc/foundation/wiki/component-names)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [DI](https://docs.sisus.co/init-args/getting-started/hello-world/)
-- [Event Bus](https://github.com/pancake-llc/foundation/wiki/messenger)
+- [Messenger](https://github.com/pancake-llc/foundation/wiki/messenger)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
 - [Level System](https://github.com/pancake-llc/foundation/wiki/level-system)
