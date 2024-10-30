@@ -18,7 +18,7 @@
 - [Component Names](https://github.com/pancake-llc/foundation/wiki/component-names)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
 - [DI](https://docs.sisus.co/init-args/getting-started/hello-world/)
-- [Event-Sytem](https://github.com/hadashiA/VitalRouter?tab=readme-ov-file#vitalrouter)
+- [Event Bus](https://github.com/pancake-llc/foundation/wiki/messenger)
 - [In-App-Purchase](https://github.com/pancake-llc/foundation/wiki/iap)
 - [Game Component](https://github.com/pancake-llc/foundation/wiki/GameComponent-x-GameLoop)
 - [Level System](https://github.com/pancake-llc/foundation/wiki/level-system)
