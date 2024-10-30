@@ -30,7 +30,7 @@ private void OnEnable()
 
 private void OnDisable() { _binding.Listen = false; }
 
-private void OnSpawn(SpawnInGameNotiMessage mes)
+private void OnSpawn(SpawnInGameNotiMessage msg)
 {
    // TO_DO
 }
@@ -59,9 +59,48 @@ private void OnEnable()
    _binding.Remove(AnotherCallback);
 }
 
-private void AnotherCallback(SpawnInGameNotiMessage mes)
+private void AnotherCallback(SpawnInGameNotiMessage msg)
 {
    // TO_DO
 }
 ```
+
+2, If you only want the callback to be called once, use `AddCallback` via Messenger
+
+```csharp
+public void Register()
+{
+   Messenger<SpawnInGameNotiMessage>.AddCallback(OnceTimeCallback);
+}
+
+private void OnceTimeCallback(SpawnInGameNotiMessage msg)
+{
+   // Callback will be called precisely once, then dropped
+}
+```
+
+3, Waiting message raise 
+
+```csharp
+private async Task WaitForMessageRaise()
+{
+   var awaiter = Messenger<SpawnInGameNotiMessage>.GetAwaiter();
+    
+   var eventMessage = await awaiter.Task;
+    
+   Debug.Log($"Received event message: {eventMessage}");
+}
+        
+        
+public async void Start()
+{
+   Debug.Log("Waiting for SpawnInGameNotiMessage...");
+    
+   await WaitForMessageRaise();
+    
+   Debug.Log("Event received and handled.");
+}
+
+```
+
 
