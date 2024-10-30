@@ -41,3 +41,27 @@ private void OnSpawn(SpawnInGameNotiMessage mes)
 ```csharp
 Messenger<SpawnInGameNotiMessage>.Raise(new SpawnInGameNotiMessage());
 ```
+
+### Advance
+
+1, You can add more callback for binding via method `Add` and remove callback by call `Remove`
+
+```csharp
+private void OnEnable()
+{
+   _binding ??= new MessageBinding<SpawnInGameNotiMessage>(OnSpawn);
+   _binding.Listen = true;
+            
+   _binding.Add(AnotherCallback);
+        
+   ...
+    
+   _binding.Remove(AnotherCallback);
+}
+
+private void AnotherCallback(SpawnInGameNotiMessage mes)
+{
+   // TO_DO
+}
+```
+
