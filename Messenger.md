@@ -42,7 +42,7 @@ private void OnSpawn(SpawnInGameNotiMessage msg)
 Messenger<SpawnInGameNotiMessage>.Raise(new SpawnInGameNotiMessage());
 ```
 
-### Advance
+### Advanced
 
 1, You can add more callback for binding via method `Add` and remove callback by call `Remove`
 
