@@ -1,4 +1,4 @@
-#### For vs Foreach
+### For vs Foreach
 > [!TIP]
 > **Lists**: for loop is generally faster.
 >
@@ -11,3 +11,8 @@
 - When to Prefer One Over the Other
   + Use for with Lists: For cases where you’re iterating over large lists or have performance-sensitive code, for is generally preferred for List<T>. This can avoid the extra enumerator allocation that comes with foreach.
   + Use foreach with Arrays: If you are iterating over arrays, foreach is often just as performant as for, and it can make your code more readable.
+
+
+### IEnumerable<T>
+
+Be careful with classes or methods that take IEnumerable<T> as an argument (like `System.Linq`, or List's `AddRange`...) GC.Alloc is allocated here
