@@ -15,4 +15,34 @@
 
 ### `IEnumerable<T>`
 
-Be careful with classes or methods that take IEnumerable<T> as an argument (like `System.Linq`, or List's `AddRange`...) GC.Alloc is allocated here
+Be careful with classes or methods that take IEnumerable<T> as an argument (like `System.Linq`, or List's `AddRange`...) GC.Alloc is allocated here.
+
+![image](https://github.com/user-attachments/assets/7089c4e7-5353-401c-9b1d-ac0ff41b9318)
+
+You can create extension methods that accept input arguments of specific data types instead of `IEnumerable<T>`
+
+```csharp
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static List<T> Adds<T>(this List<T> source, List<T> entries)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                source.Add(entries[i]);
+            }
+
+            return source;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static List<T> Adds<T>(this List<T> source, T[] entries)
+        {
+            foreach (var e in entries)
+            {
+                source.Add(e);
+            }
+
+            return source;
+        }
+```
+
+### 
