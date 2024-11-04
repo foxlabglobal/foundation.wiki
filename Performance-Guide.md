@@ -45,4 +45,42 @@ You can create extension methods that accept input arguments of specific data ty
         }
 ```
 
-### 
+### `Check Null`
+
+> [!NOTE]
+> Unity has two memory spaces: native memory and managed memory.
+> Resources loaded by the Unity engine are placed in native memory, and strings and binary data loaded on the C# side are placed in managed memory.
+
+When you call `GetComponent` of a `GameObject` it will query the data in `native memory` and return the address of that component (this address is stored in `managed memory`). When this `GameObject` is destroyed the component's data in native memory will be deleted but the information about its address in the previous `managed memory` will not.
+
+So you should assign null to unity object variables after using them.
+
+```csharp
+var player = GetComponent<Player>();
+// TO_DO
+player = null;
+```
+
+That's why you should be careful when comparing `Unity.Object` to `null`
+
+read more infomation [here](https://discussions.unity.com/t/elvis-operator-null-coalescing-operator/641382) or [here](https://discussions.unity.com/t/deprecation-of-operator-overload-and-fake-null-for-unityengine-object/840277)
+
+> [!TIP]
+> In short we will try to use the null conditional operator even with objects that have been destroyed.
+
+```csharp
+        /// <summary>
+        /// m_MyGameObject is not truly null, but rather a sort of “null simulator” <br/>
+        /// Then you can call: <br/>gameObject.OrNull()?.DoSomething();
+        /// </summary>
+        /// <param name="source"></param>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        public static T OrNull<T>(this T source) where T : Object { return source == null ? null : source; }
+```
+
+now you can use
+
+```csharp
+        transform.OrNull()?.Translate(new Vector3(1, 0, 1));
+```
