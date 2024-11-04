@@ -31,6 +31,7 @@
 - [Optimizer Collider](https://github.com/aniketrajnish/Unity-Collider-Optimizer?tab=readme-ov-file#unity-collider-optimizer)
 - [Pool](https://github.com/pancake-llc/foundation/wiki/pool)
 - [Pattern](https://github.com/pancake-llc/foundation/wiki/pattern)
+- [Performance Guide](https://github.com/pancake-llc/foundation/wiki/performance-guide)
 - [Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/scriptable-architecture)
 - [Weaknesses of Scriptable Architecture](https://github.com/pancake-llc/foundation/wiki/weaknesses-scriptable-architecture)
 - [Sound](https://github.com/pancake-llc/foundation/wiki/sound)
