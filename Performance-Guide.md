@@ -1,4 +1,4 @@
-### For vs Foreach
+### `For vs Foreach`
 > [!TIP]
 > **Lists**: for loop is generally faster.
 >
@@ -13,6 +13,6 @@
   + Use foreach with Arrays: If you are iterating over arrays, foreach is often just as performant as for, and it can make your code more readable.
 
 
-### IEnumerable<T>
+### `IEnumerable<T>`
 
 Be careful with classes or methods that take IEnumerable<T> as an argument (like `System.Linq`, or List's `AddRange`...) GC.Alloc is allocated here
