@@ -17,6 +17,8 @@ One example is when you have achievements in your game. This might be difficult 
 Implement specific handling logic inside the `OnNotify` method
 
 ```csharp
+using Pancake.Pattern;
+
 public class KillEnemyObserver : IObserver
 {
     private readonly int _threshold;
@@ -48,6 +50,8 @@ public class KillEnemyObserver : IObserver
 These classes all have a protected `Notify` method that will iterate over all observers and notice them. You can only call this method from inside a class that inherits from Publisher following the encapsulation principle.
 
 ```csharp
+using Pancake.Pattern;
+
 public class KillAchievementPublisher : Publisher
 {
     public void CheckAndNotify() { Notify(); }
@@ -57,6 +61,8 @@ public class KillAchievementPublisher : Publisher
 3, 
 
 ```csharp
+using Pancake.Pattern;
+
 public class Demo : MonoBehaviour
 {
     private readonly KillAchievementPublisher _publisher = new();
