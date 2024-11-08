@@ -68,10 +68,12 @@ public class MoveState : State
 - Perform a transition to a specific state by calling the `ChangeState` method
 - A transition provides a condition (`IConsition`) that determines the transition from state A to B, add a transition to the `StateMachine` using the `AddTransition` method
 
+The basic example below illustrates how to use Transition to convert State, when the variable moving is true and the `StateMachine` is in idle state it will perform the transition from idle to move state
+
 ```csharp
 public class Sample : MonoBehaviour
 {
-    public bool flag;
+    public bool moving;
     private StateMachine _stateMachine;
 
     private void Start()
@@ -91,8 +93,8 @@ public class Sample : MonoBehaviour
         _stateMachine.Update();
     }
 
-    private bool ConditionMove() { return flag; }
-    private bool ConditionIdle() { return !flag; }
+    private bool ConditionMove() { return moving; }
+    private bool ConditionIdle() { return !moving; }
 }
 ```
 
