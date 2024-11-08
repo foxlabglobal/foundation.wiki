@@ -6,7 +6,7 @@ https://gameprogrammingpatterns.com/command.html
 
 ### Usage
 
-1, Create new Type `Command` for a specific purpose by extending one of the following class:
+1, Create a new Type `Command` for a specific purpose by extending one of the following class:
 
  + `Command`
  + `Command<T>`
@@ -32,7 +32,7 @@ public class AddCommand : Command<int>
 }
 ```
 
-2, Create new Type `Receiver` for a specific purpose by extending one of the following interfaces:
+2, Create a new Type `Receiver` for a specific purpose by extending one of the following interfaces:
 
  + `ICommandReceiver`
  + `ICommandReceiver<T>`
