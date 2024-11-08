@@ -1,5 +1,7 @@
 ### What
 
+[Wikipedia's](https://en.wikipedia.org/wiki/Observer_pattern) defintion of the observer pattern:
+
 >The observer pattern is a software design pattern in which an object, called the subject, maintains a list of its dependents, called observers, and notifies them automatically of any state changes, usually by calling one of their methods.
 
 So the basic idea is that you should use the observer pattern when you need many objects to receive an update when another object changes. The observer pattern is actually the communication backbone of countless programs and app frameworks, so pay attention.
