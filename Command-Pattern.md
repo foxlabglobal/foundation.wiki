@@ -6,7 +6,7 @@ https://gameprogrammingpatterns.com/command.html
 
 ### Usage
 
-1, Implement an command for a specific purpose by extending one of the following class:
+1, Create new Type `Command` for a specific purpose by extending one of the following class:
 
  + `Command`
  + `Command<T>`
