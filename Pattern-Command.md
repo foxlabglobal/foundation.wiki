@@ -9,6 +9,8 @@ https://gameprogrammingpatterns.com/command.html
 1, Implement a command by inheriting from `Command` , or `Command<T>` or `Command<T0, T1>` or `Command<T0, T1, T2>`. If 3 parameters are not enough for you, write your own implementation by inheriting directly from `ICommand`
 
 ```csharp
+using Pancake.Pattern;
+
 public class AddCommand : Command<int>
 {
     public AddCommand(ICommandReceiver<int> receiver)
@@ -26,6 +28,8 @@ public class AddCommand : Command<int>
 2, Implement a `CommandReceiver` by inheriting from `ICommandReceiver` , or `ICommandReceiver<T>` or `ICommandReceiver<T0, T1>` or `ICommandReceiver<T0, T1, T2>`. If 3 parameters are not enough for you, write your own implementation
 
 ```csharp
+using Pancake.Pattern;
+
 public class AddCommandReceiver : ICommandReceiver<int>
 {
     private readonly Stack<int> _history = new();
@@ -50,6 +54,8 @@ public class AddCommandReceiver : ICommandReceiver<int>
 3, 
 
 ```csharp
+using Pancake.Pattern;
+
 public class Demo : MonoBehaviour
 {
     private CommandInvoker _commandInvoker;
