@@ -8,7 +8,7 @@ One example is when you have achievements in your game. This might be difficult 
 
 ### Usage
 
-1, Implement an `Observer` for a specific purpose by extending one of the following interfaces
+1, Create an `Observer` for a specific purpose by extending one of the following interfaces
   + `IObserver`
   + `IObserver<T>`
   + `IObserver<T0, T1>`
@@ -39,7 +39,7 @@ public class KillEnemyObserver : IObserver
 }
 ```
 
-2, implement Publisher bằng cách kế thừa từ một trong những class abstract sau:
+2, Create an `Publisher` bằng cách kế thừa từ một trong những class abstract sau:
   + `Publisher`
   + `Publisher<T>`
   + `Publisher<T0, T1>`
