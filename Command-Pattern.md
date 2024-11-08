@@ -6,7 +6,7 @@ https://gameprogrammingpatterns.com/command.html
 
 ### Usage
 
-1, Implement a command by inheriting from:
+1, Implement an command for a specific purpose by extending one of the following class:
 
  + `Command`
  + `Command<T>`
