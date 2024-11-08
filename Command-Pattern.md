@@ -32,7 +32,7 @@ public class AddCommand : Command<int>
 }
 ```
 
-2, Implement a `CommandReceiver` by inheriting from:
+2, Create new Type `Receiver` for a specific purpose by extending one of the following interfaces:
 
  + `ICommandReceiver`
  + `ICommandReceiver<T>`
