@@ -1,6 +1,6 @@
 + Behavioral
   + [Command](https://github.com/pancake-llc/foundation/wiki/command-pattern)
-  + [Observer](https://github.com/pancake-llc/foundation/wiki/bbserver-pattern)
+  + [Observer](https://github.com/pancake-llc/foundation/wiki/observer-pattern)
   + [State](https://github.com/pancake-llc/foundation/wiki/state-pattern)
   + [Strategy](https://github.com/pancake-llc/foundation/wiki/strategy-pattern)
   + [Visitor](https://github.com/pancake-llc/foundation/wiki/visitor-pattern)
