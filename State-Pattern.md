@@ -11,3 +11,4 @@
 
 ### Usage
 
+Xác định một kiểu state mới bằng cách kế thừa từ class `State`
