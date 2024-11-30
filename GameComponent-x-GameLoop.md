@@ -23,7 +23,7 @@ Result benchmark performance you can found at [here](https://github.com/pancake-
 
 ### For Now
 
-[unity-architecture-pattern-the-main-loop](unity-architecture-pattern-the-main-loop)
+[unity-architecture-pattern-the-main-loop](https://bronsonzgeb.com/index.php/2021/04/24/unity-architecture-pattern-the-main-loop/)
 
 We will now use the `PlayerLoop` API that Unity provides from 2018.1 for better control update.
 Improves performance (a bit) as each MonoBehaviour 'magic' Fixed/Late/Update method has some overhead due native C++ to managed C# call. 
