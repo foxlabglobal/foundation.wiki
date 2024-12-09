@@ -28,8 +28,6 @@ Contains settings for a certain group of levels such as level setting for a sepa
 #### Level Component
 Create your level component handle (in this case is `LevelNomal`) inherit form `LevelComponent`
 
-![image](https://github.com/pancake-llc/heart/assets/44673303/7ea9be6f-0d43-40ea-a695-10a5c70fbddf)
-
 ![image](https://github.com/pancake-llc/heart/assets/44673303/7eda8a26-2331-49b2-97dd-7310e13e479c)
 
 
