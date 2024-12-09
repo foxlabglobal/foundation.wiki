@@ -26,7 +26,7 @@ Contains settings for a certain group of levels such as level setting for a sepa
 - LevelLoopReplace : List of levels to be replaced by another level when looping a level (such as replacing levels with tutorials or levels that are too easy)
 
 #### Level Component
-Create your level component handle (in case is `LevelNomal`) inherit form `LevelComponent`
+Create your level component handle (in this case is `LevelNomal`) inherit form `LevelComponent`
 
 ![image](https://github.com/pancake-llc/heart/assets/44673303/7ea9be6f-0d43-40ea-a695-10a5c70fbddf)
 
