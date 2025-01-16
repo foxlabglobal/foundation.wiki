@@ -13,3 +13,6 @@
 - [Random](https://github.com/pancake-llc/heart/wiki/Random)
 - [Interface](https://github.com/pancake-llc/heart/wiki/Interface)
 - [UnityEvent](https://github.com/pancake-llc/heart/wiki/UnityEvent)
+- [DynamicArray](https://github.com/pancake-llc/heart/wiki/DynamicArray)
+- [PhysicsCast](https://github.com/pancake-llc/heart/wiki/PhysicsCast)
+- [PhysicsCast2D](https://github.com/pancake-llc/heart/wiki/PhysicsCast2D)
