@@ -15,4 +15,4 @@
 - [UnityEvent](https://github.com/pancake-llc/heart/wiki/UnityEvent)
 - [DynamicArray](https://github.com/pancake-llc/heart/wiki/DynamicArray)
 - [PhysicsCast](https://github.com/pancake-llc/heart/wiki/PhysicsCast)
-- [PhysicsCast2D](https://github.com/pancake-llc/heart/wiki/PhysicsCast2D)
+- [Physics2DCast](https://github.com/pancake-llc/heart/wiki/Physics2DCast)
