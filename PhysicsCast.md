@@ -22,7 +22,3 @@ public DynamicArray<RaycastHit> results = new();
 
 PhysicsCast.v(transform.position, Vector3.right, results);
 ```
-
-
-
-
