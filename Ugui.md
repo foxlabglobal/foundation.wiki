@@ -63,23 +63,28 @@ In addition, game objects corresponding to each UIView must add objects that inh
 
      1) History is not managed
      2) History management of lower level UIViews
-     3) Only one container is activated at a time
+     3) Only one sheet is activated at a time
      4) Placed in the scene in advance
     
 
      1-2. Features of Page
 
      1) History is managed
-     2) Only one container is activated at a time
+     2) Only one page is activated at a time
      3) Placed in the scene in advance
-    
+     
+     > "Page" is a screen that transitions in sequence.
+     > For example, when you transition from the Page A to Page B, Page A will be stacked in the history.
+     > And when you return from Page B, Page A will be redisplayed with its states intact.
 
-     1-3. Features of Modal
+     1-3. Features of Popup
 
      1) History is managed
      2) Can be activated by overlapping at once on a container basis.
-     3) Instead of placing it in the scene in advance, register the prefab in the inspector in ModalContainer and use it.
-
+     3) Instead of placing it in the scene in advance, register the prefab in the inspector in PopupContainer and use it.
+     
+     > "Popup" is a screen that is stacked in a window.
+     > When it is displayed, all interactions except for the foreground Popup will be blocked.
 
 ```csharp
 public sealed class SettingPopup : Popup<SettingView>{}
