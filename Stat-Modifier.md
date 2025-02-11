@@ -59,8 +59,8 @@ public class Demo : MonoBehaviour<IStatModifierFactory>
         _mediator = new StatMediator();
         _attack = new Stat(_mediator, attackStatBase);
 
-        var statModifierA = _factory.Create(EModifierType.Add, attackStatBase.statType, 100);
-        var statModifierB = _factory.Create(EModifierType.Multiply, attackStatBase.statType, 2, 1);
+        var statModifierA = _factory.Create(EModifierType.Add, attackStatBase.statType.Value, 100);
+        var statModifierB = _factory.Create(EModifierType.Multiply, attackStatBase.statType.Value, 2, 1);
 
         _mediator.AddModifier(statModifierA);
         _mediator.AddModifier(statModifierB);
