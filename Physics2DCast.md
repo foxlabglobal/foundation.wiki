@@ -22,5 +22,17 @@ It's similar to `Physics2D.RaycastNonAlloc` but you don't need to worry about in
 public DynamicArray<RaycastHit2D> results = new();
 
 
-Physics2DCast.v(transform.position, Vector2.right, results);
+Physics2DCast.RaycastNonAlloc(transform.position, Vector2.right, results);
+```
+
++ using pool 
+
+In this case you don't need to worry about initializing `DynamicArray<RaycastHit>` but you need to call dispose after use
+
+```csharp
+var results = Physics2DCast.RaycastNonAlloc(transform.position, Vector2.right);
+        
+// todo
+        
+results.Dispose();
 ```
