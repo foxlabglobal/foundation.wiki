@@ -22,13 +22,6 @@ DebugDraw.Triangle(Vector3.zero, new Vector3(1, 1, 1), new Vector3(-1, 1, -1), Q
 ![image](https://github.com/user-attachments/assets/9106ee25-d6f3-420c-ad99-f55f9702ad51)
 
 
-+ Arrow
-```csharp
-DebugDraw.Arrow(Vector3.zero, Quaternion.Euler(Vector3.zero), 2.0f);
-```
-
-![image](https://github.com/user-attachments/assets/959fcc90-9754-42d8-a9e8-435b9f8c7002)
-
 + Ray
 
 ```csharp
