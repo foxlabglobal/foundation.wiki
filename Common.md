@@ -7,7 +7,6 @@
 - [C.LayerMask](https://github.com/pancake-llc/heart/wiki/C.LayerMask)
 - [C.Network](https://github.com/pancake-llc/heart/wiki/C.Network)
 - [C.Text](https://github.com/pancake-llc/heart/wiki/C.Text)
-- [Debug Draw](https://github.com/pancake-llc/heart/wiki/debug-draw)
 - [Optional](https://github.com/pancake-llc/heart/wiki/Optional)
 - [BinarySearch](https://github.com/pancake-llc/heart/wiki/Binary-Search)
 - [Random](https://github.com/pancake-llc/heart/wiki/Random)
