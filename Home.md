@@ -13,7 +13,6 @@
 - [Backup Restore](https://github.com/pancake-llc/foundation/wiki/backup-restore)
 - [Baking Sheet](https://github.com/cathei/BakingSheet?tab=readme-ov-file#first-step)
 - [Benchmark](https://github.com/pancake-llc/foundation/wiki/benchmark)
-- [Build](https://github.com/pancake-llc/foundation/wiki/build)
 - [Common](https://github.com/pancake-llc/foundation/wiki/common)
 - [Component Names](https://github.com/pancake-llc/foundation/wiki/component-names)
 - [Data](https://github.com/pancake-llc/foundation/wiki/data)
