@@ -2,6 +2,15 @@ You can access it through the wizard window `Tools` > `Pancake` > `Wizard` > `Lo
 
 ![image](https://github.com/pancake-llc/foundation/assets/44673303/c987b077-f6c6-4c6f-aa2f-4f8e2a59ceae)
 
+### Enabling the API
+
+You must enable the Cloud Translation API for your project. For more information on enabling APIs, see the [Service Usage documentation](https://cloud.google.com/service-usage/docs/enable-disable).
+
+Enable the Cloud Translation API.
+
+[Enable the API](https://console.cloud.google.com/flows/enableapi?apiid=translate.googleapis.com)
+
+
 
 ### Setting
 
